@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meghna Drug House — Customer App</title>
+<style>
+  body{margin:0;font-family:system-ui,'Noto Sans Bengali',sans-serif;background:#071b34;color:#f3f7fc;padding:16px}
+  header{background:#102b4b;padding:14px;border-radius:10px;display:flex;justify-content:space-between;align-items:center}
+  .btn{border:0;border-radius:8px;padding:10px 14px;background:#ff7900;color:white;font-weight:700;cursor:pointer}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-top:16px}
+  .card{background:#102b4b;border:1px solid #294767;border-radius:12px;padding:12px;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <h2>🌿 Meghna Drug House</h2>
+  <button class="btn" onclick="alert('Cart খোলা হচ্ছে')">🛒 Cart (<span id="cartcount">0</span>)</button>
+</header>
+
+<div id="products" class="grid">পণ্য লোড হচ্ছে...</div>
+
+<!-- এখানে আপনার আগের কোডের Firebase SDK এবং firebaseConfig বসান -->
+<script type="module">
+  // আপনার আগের কোডের firebaseConfig এখানে পেস্ট করুন
+  const firebaseConfig = {
+    apiKey: "আপনার_API_KEY",
+    authDomain: "আপনার_PROJECT_https://firebaseapp.com",
+    databaseURL: "আপনার_DATABASE_URL",
+    projectId: "আপনার_PROJECT_ID",
+    storageBucket: "আপনার_BUCKET",
+    messagingSenderId: "আপনার_SENDER_ID",
+    appId: "আপনার_APP_ID"
+  };
+
+  // এখান থেকে পণ্য লোড হয়ে স্ক্রিনে দেখাবে এবং অর্ডার করলে 'orders' টেবিলে জমা হবে
+</script>
+</body>
+</html>

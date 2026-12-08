@@ -3,8 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MDH Customer">
 <meta name="theme-color" content="#071b34">
-<title>Meghna Drug House — Admin App</title>
+<title>Meghna Drug House — Customer App</title>
 <style>
 :root{--navy:#071b34;--navy2:#102b4b;--navy3:#17395f;--orange:#ff7900;--border:#294767}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,'Noto Sans Bengali',sans-serif;background:var(--navy);color:#f3f7fc;padding-bottom:85px}
@@ -31,6 +35,11 @@ input,textarea,select{width:100%;padding:10px 12px;border:1px solid #cbd5e1;bord
 /* PC / mobile product card layout: badges stay separate from the product title and image */
 .card{position:relative;min-width:0;overflow:hidden}.photo{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;min-height:170px}.photo img{max-width:100%;max-height:100%;object-fit:contain}.card h3{position:relative;z-index:2;display:block;margin:0;padding:12px 12px 8px;line-height:1.35;min-height:0;overflow-wrap:anywhere}.buy{position:relative;z-index:2}.stock-out-badge{position:absolute;z-index:4;top:8px;right:8px;max-width:calc(100% - 16px);white-space:normal}
 @media(min-width:601px){.grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}.photo{height:175px}.card h3{font-size:1rem}}
+
+.customer-access-gate{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:18px;background:linear-gradient(145deg,#071b34,#102b4b 58%,#17395f);}
+.customer-access-gate.hide{display:none!important}
+.customer-access-card{width:min(440px,100%);padding:28px 22px;border:1px solid #426184;border-radius:22px;background:#0b223d;color:#f3f7fc;text-align:center;box-shadow:0 22px 70px #0008;display:flex;flex-direction:column;gap:13px}
+.customer-access-card h2{margin:0;font-size:1.55rem}.customer-access-card p{margin:0;color:#d5e2f0;line-height:1.65}.customer-access-card button{width:100%}.customer-access-card small{color:#b8c8dc;line-height:1.5}
 </style>
 </head>
 <body>
@@ -41,7 +50,7 @@ input,textarea,select{width:100%;padding:10px 12px;border:1px solid #cbd5e1;bord
       <div><h1>🌿 Meghna Drug House</h1><small>আপনার প্রয়োজনীয় পণ্য, সহজ অর্ডার</small></div>
     </div>
     <div class="row" style="margin:0">
-      <button class="btn green sm" type="button" onclick="triggerInstallApp()">📲 Install App</button>
+      <button class="btn green sm" type="button" onclick="installMDHApp()">📲 Install App</button>
       <button class="btn alt" type="button" onclick="openCart()">🛒 Cart <span id="cartcount">0</span></button>
       <button id="registerHeaderBtn" class="btn" type="button" onclick="openRegisterDialog()">Register</button>
       <button class="btn alt" type="button" onclick="showAdmin()">Admin</button>
@@ -54,15 +63,26 @@ input,textarea,select{width:100%;padding:10px 12px;border:1px solid #cbd5e1;bord
     <h3 style="margin:0">☰ মেনু</h3>
     <button class="btn red sm" type="button" onclick="toggleNavDrawer()" style="width:auto">✕</button>
   </div>
-  <button class="btn green" type="button" onclick="triggerInstallApp()">📲 Install App</button>
+  <button class="btn green" type="button" onclick="installMDHApp()">📲 Install App</button>
   <button class="btn" type="button" onclick="toggleNavDrawer();openRegisterDialog()">Register</button>
   <button class="btn alt" type="button" onclick="toggleNavDrawer();showAdmin()">Admin</button>
   <button class="btn green" type="button" onclick="toggleNavDrawer();openCustomerPortal()">Customer ID</button>
   <button class="btn dark" type="button" onclick="toggleNavDrawer();closeAdmin();scrollTo(0,0)">Home</button>
 </aside>
 
+<div id="customerAccessGate" class="customer-access-gate">
+  <section class="customer-access-card">
+    <div style="font-size:2.4rem">💊</div>
+    <h2>Meghna Drug House</h2>
+    <p id="customerGateMessage">Customer Registration অথবা Login ছাড়া Store-এ প্রবেশ করা যাবে না। Registration-এর পর Admin Approval ও Customer ID প্রয়োজন।</p>
+    <button class="btn" type="button" onclick="openRegisterDialog()">নতুন Customer Registration</button>
+    <button class="btn alt" type="button" onclick="openRegisterDialog();document.getElementById('customerMsg').textContent='আগের Account থাকলে ফোন নম্বর ও Password দিয়ে Login করুন।'">আগের Customer Login</button>
+    <small>Registration → Admin Approval → Customer ID → Store Access</small>
+  </section>
+</div>
+
 <main class="wrap">
-  <div id="storeView">
+  <div id="storeView" class="hide">
     <div class="row" style="margin:0 0 12px">
       <p id="customerBadge" style="margin:0;font-weight:700;color:#ff9e44"></p>
       <button id="customerPortalBtn" class="btn green sm hide" type="button" onclick="openCustomerPortal()">Customer ID & My Orders</button>
@@ -75,7 +95,7 @@ input,textarea,select{width:100%;padding:10px 12px;border:1px solid #cbd5e1;bord
     <div class="row">
       <h2>Admin Panel</h2>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="btn green sm" type="button" onclick="triggerInstallApp()">📲 Install App</button>
+        <button class="btn green sm" type="button" onclick="installMDHApp()">📲 Install App</button>
         <button class="btn dark" type="button" onclick="closeAdmin()">স্টোরে ফিরুন</button>
       </div>
     </div>
@@ -454,6 +474,8 @@ let ordersUnsub = null;
 let purchasesUnsub = null;
 let returnsUnsub = null;
 let customerOrdersUnsub = null;
+let customerProfileUnsub = null;
+let customerGateStatus = "signed-out";
 let deferredInstallPrompt = null;
 
 const $ = id => document.getElementById(id);
@@ -461,6 +483,15 @@ function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   }[c]));
+}
+function productUnitLabel(p){
+  const explicit=String(p?.unitType||'').trim().toLowerCase();
+  if(explicit) return ({strip:'Strip',strips:'Strip',bottle:'Bottle',tube:'Tube',piece:'Piece',pack:'Pack',unit:'Unit',cream:'Tube',ointment:'Tube',syrup:'Bottle'})[explicit]||String(p.unitType);
+  if(p?.showStripPricing===false || p?.showStrip===false) return 'Unit';
+  const words=`${p?.name||''} ${p?.category||''}`.toLowerCase();
+  if(/syrup|suspension|solution|oral liquid|drops?/.test(words)) return 'Bottle';
+  if(/cream|ointment|gel|lotion/.test(words)) return 'Tube';
+  return 'Strip';
 }
 
 async function syncStockEventToSheets(event) {
@@ -473,10 +504,13 @@ async function syncStockEventToSheets(event) {
   }
 }
 
-async function recordStockMovement({ type, productId, productName, qtyIn = 0, qtyOut = 0, reference = '', amount = 0, date = new Date().toISOString() }) {
+async function recordStockMovement({ type, productId, productName, qtyIn = 0, qtyOut = 0, reference = '', orderId = '', amount = 0, date = new Date().toISOString() }) {
   const product = productsData.find(p => p.id === productId);
-  const event = { date, type, productId: productId || '', productName: productName || product?.name || '', reference, qtyIn: Number(qtyIn || 0), qtyOut: Number(qtyOut || 0), currentStock: Number(product?.stock || 0), amount: Number(amount || 0), createdAt: new Date().toISOString() };
-  try { await addDoc(collection(db, 'stockTransactions'), event); } catch (e) { console.warn('Stock transaction log failed', e); }
+  const event = { date, type, productId: productId || '', productName: productName || product?.name || '', reference, orderId: orderId || '', qtyIn: Number(qtyIn || 0), qtyOut: Number(qtyOut || 0), currentStock: Number(product?.stock || 0), amount: Number(amount || 0), createdAt: new Date().toISOString() };
+  try {
+    const eventDb = customerAuth.currentUser && activeCustomer ? customerDb : db;
+    await addDoc(collection(eventDb, 'stockTransactions'), event);
+  } catch (e) { console.warn('Stock transaction log failed', e); }
   await syncStockEventToSheets(event);
 }
 
@@ -659,6 +693,7 @@ window.renderProducts = () => {
         ${items.map(p => {
           const mrp = Number(p.mrp ?? p.price ?? 0);
           const price = Number(p.price ?? mrp);
+          const unitLabel = productUnitLabel(p);
           const discount = Number(p.discount || 0);
           const stockNum = Number(p.stock ?? 0);
           const isInactive = String(p.status||'Active').toLowerCase()==='inactive' || p.active===false || p.isActive===false;
@@ -675,7 +710,7 @@ window.renderProducts = () => {
               <h3>${esc(p.name)}</h3>
               <div class="buy">
                 <div>
-                  <span class="price">৳${price.toFixed(0)}</span>
+                  <span class="price">৳${price.toFixed(0)} <small style="font-size:.72rem;font-weight:600">/ ${esc(unitLabel)}</small></span>
                   ${discount ? `<br><span class="old">৳${mrp.toFixed(0)}</span>` : ''}
                 </div>
                 <button class="plus" ${isOut ? 'disabled' : ''} onclick="addCart('${p.id}')">+</button>
@@ -715,8 +750,18 @@ function saveCart() {
   $('cartcount').textContent = cart.reduce((s, x) => s + x.qty, 0);
 }
 saveCart();
+// Lock the storefront immediately on page load until an approved Customer ID is verified.
+if (document.documentElement.dataset.appMode !== 'admin' && document.documentElement.dataset.appMode !== 'delivery') {
+  $('customerAccessGate')?.classList.remove('hide');
+}
 
 window.addCart = id => {
+  const isAdminCatalogOrder = admin && document.documentElement.dataset.appMode === 'admin';
+  if (!isAdminCatalogOrder && !activeCustomer) {
+    openRegisterDialog();
+    $('customerMsg').textContent = 'Order করতে Registration, Admin Approval এবং Customer ID প্রয়োজন।';
+    return;
+  }
   const p = productsData.find(x => x.id === id);
   if (!p) return;
   if (String(p.status||'Active').toLowerCase()==='inactive' || p.active===false || p.isActive===false) return alert('এই Product Inactive — Order করা যাবে না।');
@@ -724,7 +769,7 @@ window.addCart = id => {
   const x = cart.find(x => x.id === id);
   if (x) {
     if (x.qty + 1 > Number(p.stock ?? 0)) return alert('স্টকের চেয়ে বেশি পরিমাণ যোগ করা যাবে না।');
-    x.qty++;
+    x.qty++; x.unitType=productUnitLabel(p); x.showStripPricing=productUnitLabel(p)==='Strip';
   } else {
     cart.push({
       id,
@@ -732,6 +777,7 @@ window.addCart = id => {
       price: Number(p.price ?? p.mrp ?? 0),
       mrp: Number(p.mrp ?? p.price ?? 0),
       discount: Number(p.discount || 0), image: p.image || '',
+      unitType: productUnitLabel(p), showStripPricing: productUnitLabel(p)==='Strip',
       qty: 1
     });
   }
@@ -739,9 +785,15 @@ window.addCart = id => {
 };
 
 window.openCart = () => {
+  const isAdminCatalogOrder = admin && document.documentElement.dataset.appMode === 'admin';
+  if (!isAdminCatalogOrder && !activeCustomer) {
+    openRegisterDialog();
+    $('customerMsg').textContent = 'Cart ও Order ব্যবহার করতে Approved Customer হিসেবে Login করুন।';
+    return;
+  }
   $('cartlist').innerHTML = cart.map(x => `
     <div class="row" style="padding:8px 0;border-bottom:1px solid #ddd">
-      <span>${esc(x.name)} — ৳${x.price} × ${x.qty}</span>
+      <span>${esc(x.name)} — ৳${x.price} × ${x.qty} ${esc(x.unitType||productUnitLabel(productsData.find(p=>p.id===x.id)||{}))}</span>
       <button class="btn red" type="button" onclick="removeCart('${x.id}')">−</button>
     </div>
   `).join('') || 'কার্ট খালি';
@@ -779,7 +831,7 @@ function buildInvoiceHtml(order) {
     const lineDiscAmt = lineMainMrp * (discPct / 100);
     const lineDiscountableMrp = Number(x.price ?? (mainMrpUnit - mainMrpUnit * (discPct / 100))) * qty;
     mainMrpTotal += lineMainMrp; totalDiscountAmt += lineDiscAmt; subtotalDiscountable += lineDiscountableMrp;
-    return `<tr><td>${i+1}</td><td>${x.image ? `<img src="${esc(x.image)}" style="width:42px;height:42px;object-fit:contain;vertical-align:middle;margin-right:6px">` : ''}${esc(x.name)}</td><td>${qty}</td><td>৳${mainMrpUnit.toFixed(2)}</td><td>${discPct.toFixed(1)}%</td><td>৳${lineDiscountableMrp.toFixed(2)}</td></tr>`;
+    return `<tr><td>${i+1}</td><td>${x.image ? `<img src="${esc(x.image)}" style="width:42px;height:42px;object-fit:contain;vertical-align:middle;margin-right:6px">` : ''}${esc(x.name)}</td><td>${qty} ${esc(x.unitType||productUnitLabel(prodRef||{}))}</td><td>৳${mainMrpUnit.toFixed(2)}</td><td>${discPct.toFixed(1)}%</td><td>৳${lineDiscountableMrp.toFixed(2)}</td></tr>`;
   }).join('');
   const finalSubtotal = items.length ? subtotalDiscountable : Number(order.total || 0);
   return `<h2>MEGHNA DRUG HOUSE</h2>
@@ -800,9 +852,15 @@ window.openOrderInvoice = orderId => {
 
 window.submitOrder = async () => {
   if (!cart.length) return alert('কার্ট খালি');
-  const customer = $('custname').value.trim();
-  const phone = $('custphone').value.trim();
-  const address = $('custaddress').value.trim();
+  const isAdminOrder = admin && document.documentElement.dataset.appMode === 'admin';
+  if (!isAdminOrder && (!activeCustomer || activeCustomer.status !== 'Approved' || !activeCustomer.customerId)) {
+    openRegisterDialog();
+    $('customerMsg').textContent = 'Order দিতে হলে Registration সম্পন্ন করে Admin Approval ও Customer ID নিতে হবে।';
+    return;
+  }
+  const customer = (isAdminOrder ? $('custname').value : (activeCustomer?.name || $('custname').value)).trim();
+  const phone = (isAdminOrder ? $('custphone').value : (activeCustomer?.phone || $('custphone').value)).trim();
+  const address = (isAdminOrder ? $('custaddress').value : ($('custaddress').value || activeCustomer?.address || '')).trim();
   if (!customer || !phone || !address) return alert('নাম, ফোন ও ঠিকানা পূরণ করুন');
 
   for (const cItem of cart) {
@@ -814,43 +872,58 @@ window.submitOrder = async () => {
     }
   }
 
-  const isAdminOrder = admin && document.documentElement.dataset.appMode === 'admin';
   const selectedAdminCustomer = isAdminOrder ? dashboardCustomers.find(c => c.id === $('adminOrderCustomer')?.value) : null;
   if (isAdminOrder && (!selectedAdminCustomer || (selectedAdminCustomer.status || (selectedAdminCustomer.customerId?'Approved':'Pending')) !== 'Approved' || !selectedAdminCustomer.customerId)) return alert('Approved Customer ID নির্বাচন করুন।');
+  const now = new Date().toISOString();
+  const stockQtyByProduct = new Map();
+  for (const item of cart) stockQtyByProduct.set(item.id, (stockQtyByProduct.get(item.id) || 0) + Number(item.qty || 1));
+  const stockDeductions = Object.fromEntries(stockQtyByProduct.entries());
   const order = {
     invoiceNo: 'MDH-' + Date.now().toString().slice(-8),
     customerId: isAdminOrder ? selectedAdminCustomer.customerId : (activeCustomer?.customerId || ''),
     customerUid: isAdminOrder ? selectedAdminCustomer.id : (activeCustomer?.uid || ''),
-    customer,
-    phone,
-    address,
+    customer, phone, address,
     items: [...cart],
     deletedItems: [],
     total: cart.reduce((s, x) => s + x.price * x.qty, 0),
-    createdAt: new Date().toISOString(),
+    createdAt: now,
     status: 'Pending',
-    stockDeducted: true
+    stockDeducted: true,
+    stockDeductedAt: now,
+    stockDeductions,
+    createdByAdmin: !!isAdminOrder
   };
 
   try {
-    const orderRef = doc(collection(db, 'orders'));
-    await runTransaction(db, async tx => {
-      const refs = cart.map(item => doc(db, 'products', item.id));
-      const snaps = [];
-      for (const ref of refs) snaps.push(await tx.get(ref));
-      for (let i = 0; i < cart.length; i++) {
-        const p = snaps[i].data();
-        if (!snaps[i].exists()) throw new Error(`${cart[i].name} আর পাওয়া যাচ্ছে না।`);
-        if (String(p.status || 'Active').toLowerCase() === 'inactive' || p.active === false || p.isActive === false) throw new Error(`${cart[i].name} Inactive — Order করা যাবে না।`);
-        if (Number(p.stock || 0) < Number(cart[i].qty || 1)) throw new Error(`${cart[i].name} পর্যাপ্ত Stock নেই।`);
+    // Customer orders use the signed-in customer Firebase Auth app. Stock and order are one Firestore transaction.
+    const transactionDb = isAdminOrder ? db : customerDb;
+    const orderRef = doc(collection(transactionDb, 'orders'));
+    await runTransaction(transactionDb, async tx => {
+      const snapshots = new Map();
+      for (const [productId] of stockQtyByProduct) {
+        const ref = doc(transactionDb, 'products', productId);
+        const snap = await tx.get(ref);
+        if (!snap.exists()) throw new Error(`Product ID ${productId} আর পাওয়া যাচ্ছে না।`);
+        const p = snap.data();
+        if (String(p.status || 'Active').toLowerCase() === 'inactive' || p.active === false || p.isActive === false) throw new Error(`${p.name || 'Medicine'} Inactive — Order করা যাবে না।`);
+        const qty = stockQtyByProduct.get(productId), stock = Number(p.stock || 0);
+        if (!Number.isInteger(qty) || qty < 1 || stock < qty) throw new Error(`${p.name || 'Medicine'} পর্যাপ্ত Stock নেই। Available: ${stock}`);
+        snapshots.set(productId, { ref, data:p, qty, nextStock:stock-qty });
       }
-      for (let i = 0; i < cart.length; i++) tx.update(refs[i], { stock: Number(snaps[i].data().stock || 0) - Number(cart[i].qty || 1) });
+      for (const [productId, x] of snapshots) {
+        const patch = { stock:x.nextStock, updatedAt:now };
+        if (!isAdminOrder) Object.assign(patch, { lastStockOrderId:orderRef.id, lastStockOrderUid:customerAuth.currentUser.uid, lastStockQty:x.qty, lastStockAt:now });
+        tx.update(x.ref, patch);
+      }
       tx.set(orderRef, order);
     });
     for (const cItem of cart) {
       const p = productsData.find(x => x.id === cItem.id);
       if (p) p.stock = Number(p.stock || 0) - Number(cItem.qty || 1);
-      await recordStockMovement({ type: 'SELL', productId: cItem.id, productName: cItem.name, qtyOut: cItem.qty, reference: order.invoiceNo, amount: Number(cItem.price || 0) * Number(cItem.qty || 1) });
+    }
+    for (const [productId, qty] of stockQtyByProduct) {
+      const item = cart.find(x => x.id === productId);
+      await recordStockMovement({ type: 'SELL', productId, productName: item?.name || '', qtyOut: qty, reference: order.invoiceNo, orderId: orderRef.id, amount: cart.filter(x=>x.id===productId).reduce((sum,x)=>sum+Number(x.price||0)*Number(x.qty||1),0) });
     }
     renderStockTab();
     cart = [];
@@ -978,7 +1051,22 @@ function phoneEmail(phone) {
 }
 
 function updateCustomerUI() {
-  if (activeCustomer) {
+  const approved = !!(activeCustomer && activeCustomer.status === 'Approved' && activeCustomer.customerId);
+  const gate = $('customerAccessGate');
+  if (gate && document.documentElement.dataset.appMode !== 'admin' && document.documentElement.dataset.appMode !== 'delivery') {
+    gate.classList.toggle('hide', approved);
+    $('storeView')?.classList.toggle('hide', !approved);
+    if (!approved) {
+      const msg = $('customerGateMessage');
+      if (msg) {
+        if (customerGateStatus === 'pending') msg.textContent = 'আপনার Registration পাওয়া গেছে। Admin Approval ও Customer ID তৈরি হলে Store-এ প্রবেশ করতে পারবেন।';
+        else if (customerGateStatus === 'rejected') msg.textContent = 'আপনার Registration Request অনুমোদিত হয়নি। Admin-এর সঙ্গে যোগাযোগ করুন।';
+        else if (customerGateStatus === 'profile-error') msg.textContent = 'Customer Profile পড়া যাচ্ছে না। Firebase Firestore Rules পরীক্ষা করুন।';
+        else msg.textContent = 'Customer Registration অথবা Login ছাড়া Store-এ প্রবেশ করা যাবে না। Registration-এর পর Admin Approval ও Customer ID প্রয়োজন।';
+      }
+    }
+  }
+  if (approved) {
     $('customerBadge').textContent = 'Customer ID: ' + activeCustomer.customerId + ' | ' + activeCustomer.name;
     $('registerHeaderBtn').textContent = activeCustomer.customerId;
     $('customerPortalBtn')?.classList.remove('hide');
@@ -994,7 +1082,7 @@ function updateCustomerUI() {
 
 function startCustomerOrdersListener() {
   if (customerOrdersUnsub) customerOrdersUnsub();
-  customerOrdersUnsub = onSnapshot(query(collection(db, 'orders'), where('customerUid', '==', activeCustomer.uid), orderBy('createdAt', 'desc')), snap => {
+  customerOrdersUnsub = onSnapshot(query(collection(customerDb, 'orders'), where('customerUid', '==', activeCustomer.uid), orderBy('createdAt', 'desc')), snap => {
     customerOrderDocs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
     if ($('customerPortalDialog').open) renderCustomerPortalModal();
   }, () => {});
@@ -1057,7 +1145,9 @@ window.registerCustomer = async () => {
     await setDoc(doc(customerDb, 'customers', cred.user.uid), {
       name, phone, address, email, customerId: '', status: 'Pending', createdAt: new Date().toISOString()
     });
-    $('customerMsg').textContent = 'Registration Request Admin-এর কাছে পাঠানো হয়েছে। Approval হলে Customer ID চালু হবে। Session সংরক্ষিত থাকবে।';
+    $('customerMsg').textContent = 'Registration সফল। Admin Approval ও Customer ID তৈরি হলে Store ব্যবহার করতে পারবেন।';
+    customerGateStatus = 'pending';
+    updateCustomerUI();
   } catch (e) {
     // Recover an Auth account created earlier when the Firestore profile write failed.
     if (e.code === 'auth/email-already-in-use') {
@@ -1088,7 +1178,9 @@ window.loginCustomer = async () => {
     if (!snap.exists()) { await signOut(customerAuth); throw new Error('Customer profile পাওয়া যায়নি।'); }
     const c = snap.data();
     if (c.status !== 'Approved' || !c.customerId) {
-      $('customerMsg').textContent = 'আপনার Request এখনো Admin Approval অপেক্ষায় আছে।';
+      $('customerMsg').textContent = 'আপনার Registration হয়েছে। Admin Approval ও Customer ID না হওয়া পর্যন্ত Store ব্যবহার করা যাবে না।';
+      customerGateStatus = c.status === 'Rejected' ? 'rejected' : 'pending';
+      updateCustomerUI();
       return;
     }
     activeCustomer = { uid: cred.user.uid, ...c };
@@ -1102,15 +1194,42 @@ window.loginCustomer = async () => {
 
 
 onAuthStateChanged(customerAuth, async user => {
-  if (!user) { activeCustomer = null; updateCustomerUI(); return; }
+  if (customerProfileUnsub) { customerProfileUnsub(); customerProfileUnsub = null; }
+  if (!user) {
+    activeCustomer = null;
+    customerGateStatus = 'signed-out';
+    updateCustomerUI();
+    return;
+  }
   try {
-    const snap = await getDoc(doc(customerDb, 'customers', user.uid));
-    if (!snap.exists()) { activeCustomer = null; updateCustomerUI(); return; }
-    const profile = snap.data();
-    if (profile.status === 'Approved' && profile.customerId) {
-      activeCustomer = { uid: user.uid, ...profile }; updateCustomerUI();
-    } else { activeCustomer = null; updateCustomerUI(); }
-  } catch (e) { console.warn('Customer session restore:', e.message); }
+    await customerPersistenceReady;
+    customerProfileUnsub = onSnapshot(doc(customerDb, 'customers', user.uid), snap => {
+      if (!snap.exists()) {
+        activeCustomer = null;
+        customerGateStatus = 'profile-error';
+      } else {
+        const profile = snap.data();
+        if (profile.status === 'Approved' && profile.customerId) {
+          activeCustomer = { uid: user.uid, ...profile };
+          customerGateStatus = 'approved';
+        } else {
+          activeCustomer = null;
+          customerGateStatus = profile.status === 'Rejected' ? 'rejected' : 'pending';
+        }
+      }
+      updateCustomerUI();
+    }, err => {
+      console.warn('Customer profile listener:', err.message);
+      activeCustomer = null;
+      customerGateStatus = 'profile-error';
+      updateCustomerUI();
+    });
+  } catch (e) {
+    console.warn('Customer session restore:', e.message);
+    activeCustomer = null;
+    customerGateStatus = 'profile-error';
+    updateCustomerUI();
+  }
 });
 
 window.logoutCustomer = async () => {
@@ -1751,6 +1870,16 @@ window.rejectCustomer = async uid => {
    if(mode==='delivery'){ document.getElementById('storeView')?.classList.add('hide'); document.querySelector('header')?.classList.add('hide'); document.getElementById('admin')?.classList.add('hide'); document.getElementById('deliveryAppRoot')?.classList.remove('hide'); }
  });
 })();
+</script>
+
+<script>
+let mdhInstallPrompt=null;
+window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();mdhInstallPrompt=event;});
+window.installMDHApp=async()=>{
+  if(mdhInstallPrompt){mdhInstallPrompt.prompt();try{await mdhInstallPrompt.userChoice;}catch(_){}mdhInstallPrompt=null;return;}
+  alert('Chrome menu (⋮) খুলে Install app / Add to Home screen নির্বাচন করুন। অ্যাপটি HTTPS hosting-এ চালু থাকতে হবে।');
+};
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('PWA service worker:',err)));}
 </script>
 </body>
 </html>

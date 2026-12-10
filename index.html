@@ -7,28 +7,28 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="MDH Customer">
-<meta name="theme-color" content="#2563eb">
+<meta name="theme-color" content="#1d4ed8">
 <title>Meghna Drug House — Customer App</title>
 <style>
-:root{--navy:#eff6ff;--navy2:#ffffff;--navy3:#eaf2ff;--orange:#2563eb;--border:#bfdbfe}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Noto Sans Bengali',sans-serif;background:var(--navy);color:#172554;padding-bottom:85px}
-header{background:#fff;padding:14px 4%;position:sticky;top:0;z-index:10;border-bottom:1px solid var(--border);box-shadow:0 3px 14px #1d4ed812}
+:root{--navy:#071b34;--navy2:#102b4b;--navy3:#17395f;--orange:#ff7900;--border:#294767}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Noto Sans Bengali',sans-serif;background:var(--navy);color:#f3f7fc;padding-bottom:85px}
+header{background:var(--navy2);padding:16px 4%;position:sticky;top:0;z-index:10;border-bottom:1px solid var(--border)}
 .header-top,.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;max-width:1240px;margin:auto}
-header h1{margin:0;font-size:1.3rem}header small,.muted{color:#64748b}
-.btn{border:0;border-radius:11px;padding:10px 14px;background:var(--orange);color:white;font-weight:700;cursor:pointer;box-shadow:0 3px 9px #2563eb22}.btn.alt{background:white;color:var(--navy)}.btn.red{background:#dc2626}.btn.dark{background:var(--navy)}.btn.green{background:#059669}.btn.blue{background:#2563eb}.btn.sm{padding:5px 9px;font-size:.8rem}.btn:disabled{opacity:.5}
-.wrap{max-width:1240px;margin:auto;padding:18px 16px}.search{width:100%;padding:14px 18px;border-radius:28px;border:1px solid #bfdbfe;background:#fff;color:#172554;font-size:1rem;margin-bottom:20px}
+header h1{margin:0;font-size:1.3rem}header small,.muted{color:#b8c8dc}
+.btn{border:0;border-radius:9px;padding:10px 14px;background:var(--orange);color:white;font-weight:700;cursor:pointer}.btn.alt{background:white;color:var(--navy)}.btn.red{background:#dc2626}.btn.dark{background:var(--navy)}.btn.green{background:#059669}.btn.blue{background:#2563eb}.btn.sm{padding:5px 9px;font-size:.8rem}.btn:disabled{opacity:.5}
+.wrap{max-width:1240px;margin:auto;padding:18px 16px}.search{width:100%;padding:14px 18px;border-radius:28px;border:1px solid #2d527a;background:var(--navy3);color:white;font-size:1rem;margin-bottom:20px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}.category{grid-column:1/-1;margin:15px 0}.category h2{border-left:5px solid var(--orange);padding-left:12px}
-.card{position:relative;background:#fff;border:1px solid var(--border);border-radius:16px;overflow:hidden;padding-bottom:14px;box-shadow:0 5px 18px #1e40af0b}.photo{height:180px;background:#f8fbff;display:flex;align-items:center;justify-content:center;padding:8px}.photo img{width:100%;height:100%;object-fit:contain}.card h3{padding:0 12px;min-height:42px;font-size:.95rem}.buy{display:flex;align-items:center;justify-content:space-between;padding:0 12px}.price{font-size:1.15rem;font-weight:800}.old{text-decoration:line-through;color:#94a3b8;font-size:.85rem}.plus{border:0;border-radius:50%;width:42px;height:42px;background:var(--orange);color:white;font-size:1.6rem;cursor:pointer}
+.card{position:relative;background:var(--navy2);border:1px solid var(--border);border-radius:16px;overflow:hidden;padding-bottom:14px}.photo{height:180px;background:white;display:flex;align-items:center;justify-content:center;padding:8px}.photo img{width:100%;height:100%;object-fit:contain}.card h3{padding:0 12px;min-height:42px;font-size:.95rem}.buy{display:flex;align-items:center;justify-content:space-between;padding:0 12px}.price{font-size:1.15rem;font-weight:800}.old{text-decoration:line-through;color:#b8c8dc;font-size:.85rem}.plus{border:0;border-radius:50%;width:42px;height:42px;background:var(--orange);color:white;font-size:1.6rem;cursor:pointer}
 .stock-out-badge{position:absolute;top:10px;right:10px;background:#dc2626;color:#fff;padding:4px 8px;border-radius:6px;font-size:.75rem;font-weight:800;z-index:2;letter-spacing:.3px}
 .low-stock-row{background:#2a1215;border:1px solid #dc2626;border-radius:10px;padding:10px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .panel,dialog{background:white;color:#172033;border:0;border-radius:15px;padding:18px}.panel{margin:18px 0}dialog{width:min(760px,95%);max-height:90vh;overflow:auto}dialog::backdrop{background:#0009}
-input,textarea,select{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;color:#172033}.row input{flex:1;min-width:170px}.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.image-picker{display:flex;flex-direction:column;gap:8px}.preview{width:120px;height:120px;border:1px dashed #94a3b8;border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#64748b;background:#f8fafc}.preview img{width:100%;height:100%;object-fit:contain}.admin-item{padding:12px 0;border-bottom:1px solid #294767;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#f3f7fc}.order-item-row{display:inline-flex;align-items:center;gap:6px;margin:3px 8px 3px 0;padding:3px 7px;background:#17395f;border-radius:6px}.deleted-badge{display:inline-block;margin:3px 6px 3px 0;padding:3px 8px;background:#dc2626;color:#fff;border-radius:6px;font-size:.78rem;font-weight:700}.add-item-box{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}.add-item-box select,.add-item-box input{width:auto;flex:1;min-width:140px;padding:6px 8px;font-size:.85rem}.sub-box{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:12px;margin-bottom:14px}.sell-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.9rem}.sell-table th,.sell-table td{border:1px solid #294767;padding:8px;text-align:left}.sell-table th{background:#17395f}.grand-total-box{margin-top:12px;padding:12px;background:#17395f;border-left:5px solid var(--orange);border-radius:8px;font-size:1.05rem;font-weight:800}.hide{display:none!important}.empty{grid-column:1/-1;text-align:center;padding:25px;background:#fff;border:1px solid var(--border);border-radius:12px;color:#64748b}.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px;z-index:10;border-top:1px solid var(--border);box-shadow:0 -4px 16px #1e40af10}.bottom button{border:0;background:none;color:#1d4ed8;font-size:1rem;cursor:pointer}.bottom small{display:block;font-size:.7rem}
-.nav-drawer{position:fixed;top:0;left:0;bottom:0;width:270px;background:#fff;border-right:1px solid var(--border);z-index:30;padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:6px 0 24px #0009}
+input,textarea,select{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;color:#172033}.row input{flex:1;min-width:170px}.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.image-picker{display:flex;flex-direction:column;gap:8px}.preview{width:120px;height:120px;border:1px dashed #94a3b8;border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#64748b;background:#f8fafc}.preview img{width:100%;height:100%;object-fit:contain}.admin-item{padding:12px 0;border-bottom:1px solid #294767;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#f3f7fc}.order-item-row{display:inline-flex;align-items:center;gap:6px;margin:3px 8px 3px 0;padding:3px 7px;background:#17395f;border-radius:6px}.deleted-badge{display:inline-block;margin:3px 6px 3px 0;padding:3px 8px;background:#dc2626;color:#fff;border-radius:6px;font-size:.78rem;font-weight:700}.add-item-box{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}.add-item-box select,.add-item-box input{width:auto;flex:1;min-width:140px;padding:6px 8px;font-size:.85rem}.sub-box{background:#0b223d;border:1px solid #294767;border-radius:10px;padding:12px;margin-bottom:14px}.sell-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.9rem}.sell-table th,.sell-table td{border:1px solid #294767;padding:8px;text-align:left}.sell-table th{background:#17395f}.grand-total-box{margin-top:12px;padding:12px;background:#17395f;border-left:5px solid var(--orange);border-radius:8px;font-size:1.05rem;font-weight:800}.hide{display:none!important}.empty{grid-column:1/-1;text-align:center;padding:25px;background:var(--navy2);border-radius:12px}.bottom{position:fixed;bottom:0;left:0;right:0;background:var(--navy2);display:flex;justify-content:space-around;padding:10px;z-index:10;border-top:1px solid var(--border)}.bottom button{border:0;background:none;color:white;font-size:1rem;cursor:pointer}.bottom small{display:block;font-size:.7rem}
+.nav-drawer{position:fixed;top:0;left:0;bottom:0;width:270px;background:var(--navy2);border-right:1px solid var(--border);z-index:30;padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:6px 0 24px #0009}
 .nav-drawer button{width:100%;text-align:left}
 .filter-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
 .filter-bar select,.filter-bar input{width:auto;min-width:120px}
 .summary-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}.summary-card{background:#17395f;border:1px solid #426184;border-radius:12px;padding:14px;cursor:pointer;text-align:left;color:#fff}.summary-card strong{display:block;font-size:1.45rem}.summary-card.active{outline:3px solid var(--orange)}@media(max-width:600px){.summary-cards{grid-template-columns:1fr 1fr}.summary-card:first-child{grid-column:1/-1}}
-.auth-card{display:flex;gap:12px;align-items:center;background:#eff6ff;border:1px solid #bfdbfe;padding:10px;border-radius:10px;margin-top:10px}
+.auth-card{display:flex;gap:12px;align-items:center;background:#0b223d;border:1px solid #294767;padding:10px;border-radius:10px;margin-top:10px}
 .auth-card img{width:54px;height:54px;border-radius:50%;object-fit:cover;background:#fff}
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.photo{height:145px}.card h3{font-size:.88rem}.wrap{padding:12px}}
 
@@ -36,11 +36,51 @@ input,textarea,select{width:100%;padding:10px 12px;border:1px solid #cbd5e1;bord
 .card{position:relative;min-width:0;overflow:hidden}.photo{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;min-height:170px}.photo img{max-width:100%;max-height:100%;object-fit:contain}.card h3{position:relative;z-index:2;display:block;margin:0;padding:12px 12px 8px;line-height:1.35;min-height:0;overflow-wrap:anywhere}.buy{position:relative;z-index:2}.stock-out-badge{position:absolute;z-index:4;top:8px;right:8px;max-width:calc(100% - 16px);white-space:normal}
 @media(min-width:601px){.grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}.photo{height:175px}.card h3{font-size:1rem}}
 
-.customer-access-gate{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:18px;background:linear-gradient(145deg,#dbeafe,#eff6ff 58%,#bfdbfe);}
+.customer-access-gate{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:18px;background:linear-gradient(145deg,#071b34,#102b4b 58%,#17395f);}
 .customer-access-gate.hide{display:none!important}
-.customer-access-card{width:min(440px,100%);padding:28px 22px;border:1px solid #bfdbfe;border-radius:22px;background:#fff;color:#172554;text-align:center;box-shadow:0 22px 70px #0008;display:flex;flex-direction:column;gap:13px}
-.customer-access-card h2{margin:0;font-size:1.55rem}.customer-access-card p{margin:0;color:#475569;line-height:1.65}.customer-access-card button{width:100%}.customer-access-card small{color:#64748b;line-height:1.5}
+.customer-access-card{width:min(440px,100%);padding:28px 22px;border:1px solid #426184;border-radius:22px;background:#0b223d;color:#f3f7fc;text-align:center;box-shadow:0 22px 70px #0008;display:flex;flex-direction:column;gap:13px}
+.customer-access-card h2{margin:0;font-size:1.55rem}.customer-access-card p{margin:0;color:#d5e2f0;line-height:1.65}.customer-access-card button{width:100%}.customer-access-card small{color:#b8c8dc;line-height:1.5}
 </style>
+
+<style id="mdh-professional-all-blue-theme">
+:root{--navy:#0b3b91;--navy2:#124bb5;--navy3:#1d5fd0;--orange:#2563eb;--border:#4b83e8;--mdh-blue:#1d4ed8;--mdh-blue2:#2563eb;--mdh-light:#dbeafe;--mdh-deep:#123b86}
+html,body{background:#0b3b91!important;color:#f8fbff!important}
+body{background:linear-gradient(145deg,#082f78 0%,#1049ad 52%,#1d5fd0 100%)!important}
+header{background:linear-gradient(110deg,#082f78,#1d4ed8)!important;border-bottom:1px solid #5b91ef!important;box-shadow:0 5px 22px #031b4d66!important;color:#fff!important}
+header h1,header small,header .muted{color:#fff!important}
+.wrap{color:#fff!important}
+.btn,.btn.alt,.btn.red,.btn.dark,.btn.green,.btn.blue{background:#2563eb!important;color:#fff!important;border:1px solid #79a9ff!important;border-radius:12px!important;box-shadow:0 4px 12px #041e5060!important}
+.btn:hover,.btn.alt:hover,.btn.red:hover,.btn.dark:hover,.btn.green:hover,.btn.blue:hover{background:#3b82f6!important}
+.btn.outline{background:transparent!important;color:#fff!important;border:1px solid #93c5fd!important}
+.search,input,select,textarea{background:#123f91!important;color:#fff!important;border:1px solid #70a2f4!important;border-radius:11px!important}
+.search::placeholder,input::placeholder,textarea::placeholder{color:#dbeafe!important}
+.grid .card,.card,.product-card,.customer-access-card{background:linear-gradient(155deg,#124aa9,#0b347d)!important;color:#fff!important;border:1px solid #5d91eb!important;border-radius:18px!important;box-shadow:0 9px 24px #031b4d55!important}
+.card h3,.card p,.card .price,.card .muted,.card small,.card label{color:#fff!important}
+.photo,.card .photo{background:#eaf3ff!important}
+.plus{background:#3b82f6!important;border:1px solid #bfdbfe!important;color:#fff!important}
+.category h2,.category-heading{background:#1550b0!important;color:#fff!important;border-left:5px solid #93c5fd!important;border-radius:10px;padding:10px 14px!important}
+.bottom,.bottom-nav{background:#082f78!important;border-top:1px solid #5b91ef!important;box-shadow:0 -5px 22px #031b4d66!important}
+.bottom button,.bottom-nav button{color:#fff!important}
+.nav-drawer{background:#0b347d!important;color:#fff!important;border-right:1px solid #5b91ef!important}
+.nav-drawer button{background:#1550b0!important;color:#fff!important;border:1px solid #5b91ef!important}
+dialog{background:linear-gradient(155deg,#1049a8,#082f78)!important;color:#fff!important;border:1px solid #75a5f5!important;border-radius:20px!important;box-shadow:0 20px 60px #031b4dcc!important}
+dialog h1,dialog h2,dialog h3,dialog p,dialog label,dialog small,dialog b,dialog span{color:inherit}
+dialog input,dialog select,dialog textarea{background:#082f78!important;color:#fff!important;border:1px solid #75a5f5!important}
+dialog::backdrop{background:#020d25cc!important}
+.customer-access-gate{background:linear-gradient(145deg,#082f78,#1d4ed8)!important}
+.customer-access-card{background:linear-gradient(155deg,#124aa9,#0b347d)!important;color:#fff!important;border:1px solid #75a5f5!important;box-shadow:0 18px 48px #031b4d88!important}
+.customer-access-card h1,.customer-access-card h2,.customer-access-card p,.customer-access-card small{color:#fff!important}
+.customer-access-card input{background:#082f78!important;color:#fff!important;border:1px solid #75a5f5!important}
+#customerPortalContent>div,#customerNotificationContent>div,#cartlist>div{background:#124aa9!important;color:#fff!important;border-color:#75a5f5!important;border-radius:12px}
+#total>div{background:#dbeafe!important;color:#123b86!important;border:1px solid #93c5fd!important}
+.stock-out-badge{background:#1e40af!important;color:#fff!important;border:1px solid #93c5fd!important}
+.old{color:#dbeafe!important}
+.empty{background:#124aa9!important;color:#fff!important;border:1px solid #75a5f5!important}
+hr{border-color:#75a5f5!important}
+*{scrollbar-color:#60a5fa #082f78}
+@media(max-width:600px){header h1{font-size:1.05rem}.wrap{padding:12px}.grid{gap:10px}.card{border-radius:15px!important}}
+</style>
+
 </head>
 <body>
 <header>
@@ -66,8 +106,7 @@ input,textarea,select{width:100%;padding:10px 12px;border:1px solid #cbd5e1;bord
   <button class="btn green" type="button" onclick="installMDHApp()">📲 Install App</button>
   <button class="btn" type="button" onclick="toggleNavDrawer();openRegisterDialog()">Register</button>
   <button class="btn alt" type="button" onclick="toggleNavDrawer();showAdmin()">Admin</button>
-  <button class="btn blue" type="button" onclick="toggleNavDrawer();openCustomerPortal()">My Profile & My Orders</button>
-  <button class="btn alt" type="button" onclick="toggleNavDrawer();openCustomerNotifications()">🔔 Notifications</button>
+  <button class="btn green" type="button" onclick="toggleNavDrawer();openCustomerPortal()">Customer ID</button>
   <button class="btn dark" type="button" onclick="toggleNavDrawer();closeAdmin();scrollTo(0,0)">Home</button>
 </aside>
 
@@ -86,8 +125,7 @@ input,textarea,select{width:100%;padding:10px 12px;border:1px solid #cbd5e1;bord
   <div id="storeView" class="hide">
     <div class="row" style="margin:0 0 12px">
       <p id="customerBadge" style="margin:0;font-weight:700;color:#ff9e44"></p>
-      <button id="customerPortalBtn" class="btn blue sm hide" type="button" onclick="openCustomerPortal()">My Profile & Orders</button>
-      <button id="customerNotifyBtn" class="btn alt sm hide" type="button" onclick="openCustomerNotifications()">🔔 Notifications <span id="customerNotifyCount">0</span></button>
+      <button id="customerPortalBtn" class="btn green sm hide" type="button" onclick="openCustomerPortal()">Customer ID & My Orders</button>
     </div>
     <input id="search" class="search" placeholder="পণ্য খুঁজুন..." oninput="renderProducts()">
     <div id="products" class="grid"><p class="empty">পণ্য লোড হচ্ছে...</p></div>
@@ -392,10 +430,8 @@ input,textarea,select{width:100%;padding:10px 12px;border:1px solid #cbd5e1;bord
   <div id="customerPortalContent" style="margin-top:12px"></div>
 </dialog>
 
-<dialog id="customerNotificationDialog"><div class="row"><h2>🔔 Notifications</h2><button class="btn red sm" onclick="customerNotificationDialog.close()">Close</button></div><div id="customerNotificationContent"></div></dialog>
-
 <dialog id="cartdialog">
-  <h2 style="color:#1d4ed8">🛒 আপনার Shopping Cart</h2>
+  <h2>আপনার কার্ট</h2>
   <div id="cartlist"></div>
   <p id="total"></p>
   <h3>অর্ডারের তথ্য</h3>
@@ -406,7 +442,7 @@ input,textarea,select{width:100%;padding:10px 12px;border:1px solid #cbd5e1;bord
   <input id="custname" placeholder="আপনার নাম"><br><br>
   <input id="custphone" placeholder="ফোন নম্বর"><br><br>
   <textarea id="custaddress" rows="2" placeholder="ডেলিভারি ঠিকানা"></textarea>
-  <p id="ordermsg" style="color:#dc2626;font-weight:600"></p>
+  <p id="ordermsg"></p>
   <div class="row">
     <button class="btn" type="button" onclick="submitOrder()">অর্ডার করুন ও Invoice দেখুন</button>
     <button class="btn red" type="button" onclick="cartdialog.close()">বন্ধ</button>
@@ -796,34 +832,31 @@ window.openCart = () => {
     return;
   }
   $('cartlist').innerHTML = cart.map(x => `
-    <div class="row" style="padding:12px 4px;border-bottom:1px solid #dbeafe;gap:10px;align-items:center">
-      <div style="flex:1;min-width:130px"><b>${esc(x.name)}</b><div style="color:#64748b;font-size:.9rem">৳${Number(x.price).toFixed(2)} × ${x.qty} ${esc(x.unitType||productUnitLabel(productsData.find(p=>p.id===x.id)||{}))}</div><b style="color:#1d4ed8">৳${(Number(x.price)*Number(x.qty)).toFixed(2)}</b></div>
-      <div style="display:flex;align-items:center;gap:7px"><button class="btn alt sm" type="button" onclick="changeCartQty('${x.id}',-1)">−</button><b>${x.qty}</b><button class="btn blue sm" type="button" onclick="changeCartQty('${x.id}',1)">+</button><button class="btn red sm" type="button" onclick="removeCartItem('${x.id}')">✕</button></div>
+    <div class="row" style="padding:8px 0;border-bottom:1px solid #ddd">
+      <span>${esc(x.name)} — ৳${x.price} × ${x.qty} ${esc(x.unitType||productUnitLabel(productsData.find(p=>p.id===x.id)||{}))}</span>
+      <button class="btn red" type="button" onclick="removeCart('${x.id}')">−</button>
     </div>
-  `).join('') || '<p class="empty">আপনার Cart খালি। পছন্দের Product যোগ করুন।</p>';
-  $('total').innerHTML = '<div style="background:#eff6ff;padding:13px;border-radius:12px;color:#1e40af;font-weight:800;font-size:1.15rem">সর্বমোট: ৳' + cart.reduce((s, x) => s + x.price * x.qty, 0).toFixed(2) + '</div>';
+  `).join('') || 'কার্ট খালি';
+  $('total').textContent = 'মোট: ৳' + cart.reduce((s, x) => s + x.price * x.qty, 0);
   if (admin && document.documentElement.dataset.appMode === 'admin') {
     $('adminOrderCustomerBox')?.classList.remove('hide');
     populateAdminOrderCustomers();
   } else { $('adminOrderCustomerBox')?.classList.add('hide'); }
   if (activeCustomer && !(admin && document.documentElement.dataset.appMode === 'admin')) {
-    $('custname').value = activeCustomer.name || '';
-    $('custphone').value = activeCustomer.phone || '';
-    $('custaddress').value = activeCustomer.address || $('custaddress').value || '';
+    if (!$('custname').value.trim()) $('custname').value = activeCustomer.name || '';
+    if (!$('custphone').value.trim()) $('custphone').value = activeCustomer.phone || '';
+    if (!$('custaddress').value.trim()) $('custaddress').value = activeCustomer.address || '';
   }
   $('cartdialog').showModal();
 };
 
-window.changeCartQty = (id, delta) => {
-  const item = cart.find(x => x.id === id); if (!item) return;
-  const product = productsData.find(p => p.id === id);
-  const next = Number(item.qty || 0) + Number(delta || 0);
-  if (next < 1) return;
-  if (product && next > Number(product.stock || 0)) return alert('স্টকের চেয়ে বেশি পরিমাণ নেওয়া যাবে না। Available: ' + Number(product.stock || 0));
-  item.qty = next; saveCart(); openCart();
+window.removeCart = id => {
+  const x = cart.find(x => x.id === id);
+  if (x) x.qty--;
+  cart = cart.filter(x => x.qty > 0);
+  saveCart();
+  openCart();
 };
-window.removeCartItem = id => { cart = cart.filter(x => x.id !== id); saveCart(); openCart(); };
-window.removeCart = id => window.changeCartQty(id, -1);
 
 function buildInvoiceHtml(order) {
   const items = Array.isArray(order.items) ? order.items : [];
@@ -858,8 +891,6 @@ window.openOrderInvoice = orderId => {
 };
 
 window.submitOrder = async () => {
-  const submitBtn = document.querySelector('#cartdialog button[onclick="submitOrder()"]');
-  if (submitBtn?.disabled) return;
   if (!cart.length) return alert('কার্ট খালি');
   const isAdminOrder = admin && document.documentElement.dataset.appMode === 'admin';
   if (!isAdminOrder && (!activeCustomer || activeCustomer.status !== 'Approved' || !activeCustomer.customerId)) {
@@ -904,8 +935,6 @@ window.submitOrder = async () => {
   };
 
   try {
-    if(submitBtn){submitBtn.disabled=true;submitBtn.textContent='অর্ডার পাঠানো হচ্ছে...';}
-    $('ordermsg').textContent='আপনার Order পাঠানো হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন...';
     // Customer orders use the signed-in customer Firebase Auth app. Stock and order are one Firestore transaction.
     const transactionDb = isAdminOrder ? db : customerDb;
     const orderRef = doc(collection(transactionDb, 'orders'));
@@ -944,15 +973,10 @@ window.submitOrder = async () => {
     $('custaddress').value = '';
     if (isAdminOrder && $('adminOrderCustomer')) $('adminOrderCustomer').value = '';
     $('invoiceContent').innerHTML = buildInvoiceHtml(order);
-    $('ordermsg').textContent='';
     $('cartdialog').close();
     $('invoicedialog').showModal();
   } catch (e) {
-    console.error('Order submit failed:', e);
-    $('ordermsg').textContent = 'অর্ডার পাঠানো যায়নি: ' + (e.code ? e.code + ' — ' : '') + e.message;
-    alert('অর্ডার পাঠানো যায়নি: ' + (e.code ? e.code + ' — ' : '') + e.message);
-  } finally {
-    if(submitBtn){submitBtn.disabled=false;submitBtn.textContent='অর্ডার করুন ও Invoice দেখুন';}
+    alert('অর্ডার পাঠানো যায়নি: ' + e.message);
   }
 };
 
@@ -1086,14 +1110,11 @@ function updateCustomerUI() {
     $('customerBadge').textContent = 'Customer ID: ' + activeCustomer.customerId + ' | ' + activeCustomer.name;
     $('registerHeaderBtn').textContent = activeCustomer.customerId;
     $('customerPortalBtn')?.classList.remove('hide');
-    $('customerNotifyBtn')?.classList.remove('hide');
-    updateCustomerNotificationCount();
     startCustomerOrdersListener();
   } else {
     $('customerBadge').textContent = '';
     $('registerHeaderBtn').textContent = 'Register';
     $('customerPortalBtn')?.classList.add('hide');
-    $('customerNotifyBtn')?.classList.add('hide');
     if (customerOrdersUnsub) { customerOrdersUnsub(); customerOrdersUnsub = null; }
     customerOrderDocs = [];
   }
@@ -1101,12 +1122,10 @@ function updateCustomerUI() {
 
 function startCustomerOrdersListener() {
   if (customerOrdersUnsub) customerOrdersUnsub();
-  customerOrdersUnsub = onSnapshot(query(collection(customerDb, 'orders'), where('customerUid', '==', activeCustomer.uid)), snap => {
-    customerOrderDocs = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a,b) => String(b.createdAt||'').localeCompare(String(a.createdAt||'')));
+  customerOrdersUnsub = onSnapshot(query(collection(customerDb, 'orders'), where('customerUid', '==', activeCustomer.uid), orderBy('createdAt', 'desc')), snap => {
+    customerOrderDocs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
     if ($('customerPortalDialog').open) renderCustomerPortalModal();
-    watchCustomerOrderNotices(customerOrderDocs);
-    updateCustomerNotificationCount();
-  }, err => { console.warn('Customer orders listener:', err); const box=$('customerPortalContent'); if(box) box.insertAdjacentHTML('beforeend', `<p style="color:#dc2626">Order History লোড হয়নি: ${esc(err.message)}</p>`); });
+  }, () => {});
 }
 
 window.openCustomerPortal = () => {
@@ -1123,18 +1142,18 @@ function renderCustomerPortalModal() {
   if (!activeCustomer) return;
   $('customerPortalContent').innerHTML = `
     <div style="background:#f8fafc;padding:12px;border-radius:10px;border:1px solid #cbd5e1;margin-bottom:14px">
-      <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>Customer ID: ${esc(activeCustomer.customerId)}</b><span style="color:#15803d;font-weight:700">● ${esc(activeCustomer.status || 'Approved')}</span></div>
+      <div><b>Customer ID:</b> ${esc(activeCustomer.customerId)} · <b>Status:</b> ${esc(activeCustomer.status || 'Approved')}</div>
       <div class="form" style="margin-top:10px">
         <input id="cpName" value="${esc(activeCustomer.name || '')}" placeholder="নাম">
         <input id="cpPhone" value="${esc(activeCustomer.phone || '')}" placeholder="ফোন নম্বর" readonly>
         <input id="cpAddress" value="${esc(activeCustomer.address || '')}" placeholder="ঠিকানা">
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn blue sm" type="button" onclick="updateCustomerProfile()">Update Profile</button><button class="btn alt sm" type="button" onclick="enableCustomerNotifications()">Enable Notifications</button><button class="btn red sm" type="button" onclick="logoutCustomer()">Logout</button></div>
+      <div style="margin-top:10px"><button class="btn green sm" type="button" onclick="updateCustomerProfile()">Update Profile</button></div>
     </div>
-    <h3 style="color:#1d4ed8">📦 My Orders & Status</h3>
+    <h3>My Orders</h3>
     ${customerOrderDocs.length ? customerOrderDocs.map(o => `
       <div style="border:1px solid #cbd5e1;border-radius:10px;padding:10px;margin-bottom:10px;background:#fff">
-        <div class="row" style="margin:0"><button class="btn blue sm" style="font-size:1rem;padding:9px 12px" type="button" onclick="openOrderInvoice('${o.id}')">Order ID: ${esc(o.id)}</button><span style="padding:5px 9px;border-radius:8px;background:${(o.status||'Pending')==='Delivered'?'#dcfce7':(o.status||'Pending')==='Cancelled'?'#fee2e2':'#dbeafe'};color:${(o.status||'Pending')==='Delivered'?'#166534':(o.status||'Pending')==='Cancelled'?'#991b1b':'#1d4ed8'};font-weight:800">${esc(o.status || 'Pending')}</span></div>
+        <div class="row" style="margin:0"><button class="btn blue sm" style="font-size:1rem;padding:9px 12px" type="button" onclick="openOrderInvoice('${o.id}')">Order ID: ${esc(o.id)}</button><span style="padding:3px 8px;border-radius:6px;background:#e2e8f0;font-weight:700">Status: ${esc(o.status || 'Pending')}</span></div>
         <div style="margin-top:6px"><small>Date: ${esc(new Date(o.createdAt || Date.now()).toLocaleDateString('en-GB'))} · Total: ৳${Number(o.total || 0).toFixed(2)}</small></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">${(o.items||[]).map(it=>`<span class="order-item-row" style="display:inline-flex;align-items:center;gap:6px">${it.image ? `<img src="${esc(it.image)}" style="width:42px;height:42px;object-fit:contain">` : '💊'}${esc(it.name)} × ${Number(it.qty||1)}</span>`).join('')}</div>
         <div style="margin-top:8px"><button class="btn blue sm" type="button" onclick="openOrderInvoice('${o.id}')">Open Invoice</button></div>
       </div>
@@ -1142,18 +1161,6 @@ function renderCustomerPortalModal() {
   `;
 }
 
-
-const MDH_NOTICE_KEY = 'mdh_customer_notices_v1';
-function readCustomerNotices(){ try{return JSON.parse(localStorage.getItem(MDH_NOTICE_KEY)||'[]')}catch{return []} }
-function saveCustomerNotices(items){ localStorage.setItem(MDH_NOTICE_KEY,JSON.stringify(items.slice(0,50))); updateCustomerNotificationCount(); }
-function addCustomerNotice(title,body){ const items=readCustomerNotices(); if(items.some(n=>n.title===title&&n.body===body)) return; items.unshift({title,body,at:new Date().toISOString(),read:false}); saveCustomerNotices(items); if('Notification' in window && Notification.permission==='granted') new Notification(title,{body}); }
-function updateCustomerNotificationCount(){ const count=readCustomerNotices().filter(n=>!n.read).length; const el=$('customerNotifyCount'); if(el)el.textContent=String(count); }
-window.enableCustomerNotifications=async()=>{ if(!('Notification' in window)) return alert('এই Browser Notification সমর্থন করে না।'); const p=await Notification.requestPermission(); alert(p==='granted'?'Notification Permission চালু হয়েছে।':'Notification Permission দেওয়া হয়নি।'); };
-window.openCustomerNotifications=()=>{ if(!activeCustomer){openRegisterDialog();return;} const items=readCustomerNotices(); $('customerNotificationContent').innerHTML=items.length?items.map((n,i)=>`<div style="padding:12px;border-bottom:1px solid #dbeafe"><b>${esc(n.title)}</b><p style="margin:5px 0">${esc(n.body)}</p><small style="color:#64748b">${esc(new Date(n.at).toLocaleString())}</small></div>`).join(''):'<p>এখনো কোনো Notification নেই।</p>'; saveCustomerNotices(items.map(n=>({...n,read:true}))); $('customerNotificationDialog').showModal(); };
-let previousCustomerOrderStatuses = new Map();
-function watchCustomerOrderNotices(orders){
-  for(const o of orders){ const st=o.status||'Pending'; const old=previousCustomerOrderStatuses.get(o.id); if(old && old!==st) addCustomerNotice('Order Status Updated',`আপনার Order ${o.invoiceNo||o.id} এখন ${st}।`); previousCustomerOrderStatuses.set(o.id,st); }
-}
 window.updateCustomerProfile = async () => {
   if (!activeCustomer?.uid) return;
   const name = $('cpName').value.trim(), phone = $('cpPhone').value.trim(), address = $('cpAddress').value.trim();

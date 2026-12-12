@@ -40,6 +40,65 @@ input,textarea,select{width:100%;padding:10px 12px;border:1px solid #cbd5e1;bord
 .customer-access-gate.hide{display:none!important}
 .customer-access-card{width:min(440px,100%);padding:28px 22px;border:1px solid #bfdbfe;border-radius:22px;background:#fff;color:#172554;text-align:center;box-shadow:0 22px 70px #0008;display:flex;flex-direction:column;gap:13px}
 .customer-access-card h2{margin:0;font-size:1.55rem}.customer-access-card p{margin:0;color:#475569;line-height:1.65}.customer-access-card button{width:100%}.customer-access-card small{color:#64748b;line-height:1.5}
+
+/* ===== Meghna Drug House: complete navy-blue theme ===== */
+:root{
+ --navy:#061a33;--navy2:#0b2b52;--navy3:#123d70;--orange:#2563eb;
+ --border:#9bbce5;--ink:#102b4c;--blue-dark:#0b2f5e;--blue-soft:#dcecff;
+}
+html{background:#e7f0fc}
+body{background:linear-gradient(180deg,#0b2b52 0,#164b83 210px,#dceaff 210px,#eaf3ff 100%);color:#102b4c}
+header{background:linear-gradient(110deg,#061a33 0%,#0b2b52 55%,#164b83 100%);color:#fff;border-bottom:2px solid #3b82f6}
+header h1,header strong,header b{color:#fff}
+header small,header .muted{color:#dbeafe!important}
+.wrap{background:transparent}
+.panel,dialog,.sub-box,.auth-card,.empty{
+ background:linear-gradient(145deg,#eaf3ff,#d8e9ff)!important;
+ color:#102b4c!important;border:1px solid #9bbce5!important;
+ box-shadow:0 8px 24px #061a3320;
+}
+.panel h1,.panel h2,.panel h3,.panel h4,dialog h1,dialog h2,dialog h3,
+.sub-box h1,.sub-box h2,.sub-box h3{color:#0b2f5e}
+.card{background:linear-gradient(160deg,#f5f9ff,#dceaff)!important;border:1px solid #8fb3df!important;color:#102b4c;box-shadow:0 8px 22px #06254b20}
+.card h3,.card p,.card small,.card label,.card .muted{color:#102b4c}
+.photo{background:linear-gradient(145deg,#dceaff,#f4f8ff)!important}
+.category h2{color:#0b2f5e;border-left-color:#2563eb}
+.search,input,textarea,select{
+ background:#f8fbff!important;color:#102b4c!important;border:1px solid #83a9d8!important;
+}
+input::placeholder,textarea::placeholder{color:#607b9c!important;opacity:1}
+input:focus,textarea:focus,select:focus,.search:focus{outline:3px solid #93c5fd;border-color:#2563eb}
+.btn,.plus,.btn.blue{background:linear-gradient(135deg,#1559a5,#2563eb)!important;color:#fff!important;border:1px solid #1d4ed8}
+.btn.alt{background:#d8e9ff!important;color:#0b3b70!important;border:1px solid #8fb3df!important}
+.btn.dark{background:#08264a!important;color:#fff!important}
+.btn.green{background:#087f68!important;color:#fff!important}
+.btn.red{background:#b91c1c!important;color:#fff!important}
+.bottom{background:linear-gradient(90deg,#061a33,#0b2b52)!important;border-top:2px solid #3b82f6}
+.bottom button,.bottom small{color:#eaf3ff!important}
+.nav-drawer{background:linear-gradient(180deg,#08264a,#124579)!important;color:#fff!important;border-right:1px solid #4c83c2}
+.nav-drawer h1,.nav-drawer h2,.nav-drawer h3,.nav-drawer p,.nav-drawer label{color:#fff}
+.nav-drawer .btn.alt{color:#0b3b70!important}
+.summary-card{background:linear-gradient(135deg,#08264a,#1559a5)!important;border-color:#6c9dd2;color:#fff}
+.grand-total-box{background:linear-gradient(110deg,#08264a,#1559a5)!important;color:#fff;border-left-color:#60a5fa}
+.sell-table th{background:#0b2f5e!important;color:#fff}
+.sell-table td{background:#eaf3ff;color:#102b4c;border-color:#9bbce5}
+.admin-item{color:#eaf3ff}
+.order-item-row{background:#174b80;color:#fff}
+.deleted-badge,.stock-out-badge{color:#fff}
+.low-stock-row{background:#3a1722!important;color:#fff}
+.mdh-support{background:#ffffff20;border-color:#ffffff70;color:#fff!important}
+a{color:#1559a5}
+dialog::backdrop{background:#061a33b8}
+.customer-access-gate{background:linear-gradient(145deg,#061a33,#164b83 60%,#dceaff)!important}
+.customer-access-card{background:linear-gradient(145deg,#f5f9ff,#dceaff)!important;color:#102b4c;border:1px solid #8fb3df}
+.customer-access-card h2{color:#0b2f5e}
+.customer-access-card p,.customer-access-card small{color:#385675}
+@media(max-width:600px){
+ body{background:linear-gradient(180deg,#0b2b52 0,#164b83 190px,#e7f0fc 190px)!important}
+ .panel,dialog{border-radius:14px!important}
+ .card{border-radius:14px!important}
+}
+
 </style>
 </head>
 <body>
@@ -47,7 +106,7 @@ input,textarea,select{width:100%;padding:10px 12px;border:1px solid #cbd5e1;bord
   <div class="header-top">
     <div style="display:flex;align-items:center;gap:10px">
       <button class="btn dark" type="button" onclick="toggleNavDrawer()" title="Menu">☰</button>
-      <div><h1>🌿 Meghna Drug House</h1><small>আপনার প্রয়োজনীয় পণ্য, সহজ অর্ডার</small></div>
+      <div><h1>🌿 Meghna Drug House</h1><small>আপনার প্রয়োজনীয় পণ্য, সহজ অর্ডার</small><br><a class="mdh-support" href="tel:01326650965">☎ Help Line: 01326650965</a></div>
     </div>
     <div class="row" style="margin:0">
       <button class="btn green sm" type="button" onclick="installMDHApp()">📲 Install App</button>

@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#2563eb">
 <title>Meghna Drug House — Customer App</title>
 <style>
-:root{--navy:#f3f7ff;--navy2:#ffffff;--navy3:#e8f0ff;--orange:#2563eb;--border:#c7d8f5;--ink:#172554;--blue-dark:#123b78;--blue-soft:#eaf2ff}
+:root{--navy:#071b34;--navy2:#102b4b;--navy3:#17395f;--orange:#ff7900;--border:#294767;--ink:#172033;--blue-dark:#102b4b;--blue-soft:#eaf2ff}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,'Noto Sans Bengali',sans-serif;background:linear-gradient(180deg,#edf4ff 0%,#f8fbff 260px);color:var(--ink);padding-bottom:85px}
 header{background:linear-gradient(110deg,#123b78,#2563eb);color:#fff;padding:14px 4%;position:sticky;top:0;z-index:10;border-bottom:1px solid #1d4ed8;box-shadow:0 5px 20px #1d4ed82b}header small{color:#dbeafe!important}
 .header-top,.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;max-width:1240px;margin:auto}
@@ -758,11 +758,11 @@ window.renderProducts = () => {
           const discount = Number(p.discount || 0);
           const stockNum = Number(p.stock ?? 0);
           const isInactive = String(p.status||'Active').toLowerCase()==='inactive' || p.active===false || p.isActive===false;
-          const isOut = stockNum <= 0 || isInactive;
+          const isOut = stockNum <= 0;
           return `
             <article class="card" style="${isInactive ? 'opacity:0.45;filter:grayscale(65%);' : ''}">
               ${discount ? `<div style="position:absolute;background:#ff7900;padding:5px 9px;border-radius:0 0 8px 0;font-weight:700;z-index:2">-${discount}%</div>` : ''}
-              ${isInactive ? `<div class="stock-out-badge">Inactive · Order বন্ধ</div>` : (isOut ? `<div class="stock-out-badge">00 · Stock Out</div>` : '')}
+              ${isInactive ? `<div class="stock-out-badge">INACTIVE</div>` : (isOut ? `<div class="stock-out-badge">00 · Stock Out</div>` : '')}
               <div class="photo">
                 ${p.image
                   ? `<img loading="lazy" src="${esc(String(p.image).trim())}" alt="${esc(p.name)}" onerror="this.style.display='none';this.parentElement.insertAdjacentText('beforeend','💊')">`
@@ -825,7 +825,6 @@ window.addCart = id => {
   }
   const p = productsData.find(x => x.id === id);
   if (!p) return;
-  if (String(p.status||'Active').toLowerCase()==='inactive' || p.active===false || p.isActive===false) return alert('এই Product Inactive — Order করা যাবে না।');
   if (Number(p.stock ?? 0) <= 0) return alert('00 Stock Out — এই পণ্যটি বর্তমানে স্টকে নেই।');
   const x = cart.find(x => x.id === id);
   if (x) {
@@ -895,15 +894,19 @@ function buildInvoiceHtml(order) {
     const lineDiscAmt = lineMainMrp * (discPct / 100);
     const lineDiscountableMrp = Number(x.price ?? (mainMrpUnit - mainMrpUnit * (discPct / 100))) * qty;
     mainMrpTotal += lineMainMrp; totalDiscountAmt += lineDiscAmt; subtotalDiscountable += lineDiscountableMrp;
-    return `<tr><td>${i+1}</td><td>${x.image ? `<img src="${esc(x.image)}" style="width:42px;height:42px;object-fit:contain;vertical-align:middle;margin-right:6px">` : ''}${esc(x.name)}</td><td>${qty} ${esc(x.unitType||productUnitLabel(prodRef||{}))}</td><td>৳${mainMrpUnit.toFixed(2)}</td><td>${discPct.toFixed(1)}%</td><td>৳${lineDiscountableMrp.toFixed(2)}</td></tr>`;
+    const returnedQty = Number((order.returnedItems||[]).filter(r => (r.productId && r.productId === (x.id||x.productId)) || (!r.productId && r.medicineName === x.name)).reduce((sum,r)=>sum+Number(r.qty||0),0));
+    return `<tr><td>${i+1}</td><td>${x.image ? `<img src="${esc(x.image)}" style="width:42px;height:42px;object-fit:contain;vertical-align:middle;margin-right:6px">` : ''}${esc(x.name)}</td><td>${qty} ${esc(x.unitType||productUnitLabel(prodRef||{}))}${returnedQty?`<br><small style="color:#b45309">Returned: ${Math.min(qty,returnedQty)}</small>`:''}</td><td>৳${mainMrpUnit.toFixed(2)}</td><td>${discPct.toFixed(1)}%</td><td>৳${lineDiscountableMrp.toFixed(2)}</td></tr>`;
   }).join('');
-  const finalSubtotal = items.length ? subtotalDiscountable : Number(order.total || 0);
+  const finalSubtotal = items.length ? subtotalDiscountable : Number(order.originalTotal ?? order.total ?? 0);
+  const approvedReturnAmount = Number(order.returnAmount || 0);
+  const netPayable = Math.max(0, Number((finalSubtotal - approvedReturnAmount).toFixed(2)));
+  const approvedReturnsHtml = (order.returnedItems||[]).length ? `<div style="margin-top:8px"><b>Approved Return Details:</b><ul>${(order.returnedItems||[]).map(r=>`<li>${esc(r.medicineName||'Medicine')} × ${Number(r.qty||0)} — ৳${Number(r.amount||0).toFixed(2)}</li>`).join('')}</ul></div>` : ''; 
   return `<h2>MEGHNA DRUG HOUSE</h2>
     <p>INVOICE: ${esc(order.invoiceNo || order.id)}<br>DATE: ${esc(dateText)}${order.customerId ? `<br>Customer ID: ${esc(order.customerId)}` : ''}<br>Status: ${esc(order.status || 'Pending')}</p>
     <p>Customer: ${esc(order.customer)}<br>Phone: ${esc(order.phone)}<br>Address: ${esc(order.address)}</p>
     <h3 style="margin:10px 0 6px">Invoice Items</h3>
     <table border="1" cellpadding="7" cellspacing="0" width="100%"><tr><th>ITEM</th><th>Product Name</th><th>Qty</th><th>Main MRP</th><th>Discount (%)</th><th>Discountable MRP</th></tr>${rowsHtml}</table>
-    ${[...(order.deletedItems||[]),...(order.cancelledItems||[])].length ? `<h3 style="margin:14px 0 6px">Removed / Cancelled Items (Order History)</h3><table border="1" cellpadding="7" cellspacing="0" width="100%"><tr><th>ITEM</th><th>Product Name</th><th>Qty</th><th>Status</th><th>Date</th></tr>${[...(order.deletedItems||[]).map(d=>({...d,historyStatus:'Removed'})),...(order.cancelledItems||[]).map(d=>({...d,historyStatus:'Cancelled'}))].map((d,i)=>`<tr><td>${i+1}</td><td>${esc(d.name)}</td><td>${Number(d.qty||1)}</td><td>${esc(d.historyStatus||'Removed')}</td><td>${esc(String(d.date||'').slice(0,10))}</td></tr>`).join('')}</table>` : ''}<div style="margin-top:10px;line-height:1.7"><div><b>Main MRP Total:</b> ৳${mainMrpTotal.toFixed(2)}</div><div><b>(-) Discount Amount:</b> -৳${totalDiscountAmt.toFixed(2)}</div><div style="font-size:1.08rem;border-top:1px solid #cbd5e1;padding-top:6px;margin-top:4px"><b>Subtotal (Discountable MRP):</b> ৳${finalSubtotal.toFixed(2)}</div></div>
+    ${[...(order.deletedItems||[]),...(order.cancelledItems||[])].length ? `<h3 style="margin:14px 0 6px">Removed / Cancelled Items (Order History)</h3><table border="1" cellpadding="7" cellspacing="0" width="100%"><tr><th>ITEM</th><th>Product Name</th><th>Qty</th><th>Status</th><th>Date</th></tr>${[...(order.deletedItems||[]).map(d=>({...d,historyStatus:'Removed'})),...(order.cancelledItems||[]).map(d=>({...d,historyStatus:'Cancelled'}))].map((d,i)=>`<tr><td>${i+1}</td><td>${esc(d.name)}</td><td>${Number(d.qty||1)}</td><td>${esc(d.historyStatus||'Removed')}</td><td>${esc(String(d.date||'').slice(0,10))}</td></tr>`).join('')}</table>` : ''}<div style="margin-top:10px;line-height:1.7"><div><b>Main MRP Total:</b> ৳${mainMrpTotal.toFixed(2)}</div><div><b>(-) Discount Amount:</b> -৳${totalDiscountAmt.toFixed(2)}</div><div style="font-size:1.08rem;border-top:1px solid #cbd5e1;padding-top:6px;margin-top:4px"><b>Original Payable:</b> ৳${finalSubtotal.toFixed(2)}</div>${approvedReturnAmount?`<div style="color:#b45309"><b>Approved Return:</b> −৳${approvedReturnAmount.toFixed(2)}</div>`:''}<div style="font-size:1.12rem;border-top:1px solid #cbd5e1;padding-top:6px;margin-top:4px"><b>Net Payable:</b> ৳${netPayable.toFixed(2)}</div></div>${approvedReturnsHtml}
     <p>Thank you for shopping with Meghna Drug House.</p><div style="margin-top:14px;text-align:center"><button class="btn" type="button" onclick="printInvoice()">⬇ Download PDF / Print Invoice</button></div>`;
 }
 
@@ -945,7 +948,7 @@ window.submitOrder = async () => {
   for (const item of cart) stockQtyByProduct.set(item.id, (stockQtyByProduct.get(item.id) || 0) + Number(item.qty || 1));
   const stockDeductions = Object.fromEntries(stockQtyByProduct.entries());
   const order = {
-    invoiceNo: 'MDH-' + Date.now().toString().slice(-8),
+    invoiceNo: 'MDH-' + Date.now().toString().slice(-8) + '-' + Math.floor(100 + Math.random() * 900),
     customerId: isAdminOrder ? selectedAdminCustomer.customerId : (activeCustomer?.customerId || ''),
     customerUid: isAdminOrder ? selectedAdminCustomer.id : (activeCustomer?.uid || ''),
     customer, phone, address,
@@ -973,7 +976,6 @@ window.submitOrder = async () => {
         const snap = await tx.get(ref);
         if (!snap.exists()) throw new Error(`Product ID ${productId} আর পাওয়া যাচ্ছে না।`);
         const p = snap.data();
-        if (String(p.status || 'Active').toLowerCase() === 'inactive' || p.active === false || p.isActive === false) throw new Error(`${p.name || 'Medicine'} Inactive — Order করা যাবে না।`);
         const qty = stockQtyByProduct.get(productId), stock = Number(p.stock || 0);
         if (!Number.isInteger(qty) || qty < 1 || stock < qty) throw new Error(`${p.name || 'Medicine'} পর্যাপ্ত Stock নেই। Available: ${stock}`);
         snapshots.set(productId, { ref, data:p, qty, nextStock:stock-qty });
@@ -1198,7 +1200,7 @@ function renderCustomerPortalModal() {
     ${customerOrderDocs.length ? customerOrderDocs.map(o => `
       <div style="border:1px solid #cbd5e1;border-radius:10px;padding:10px;margin-bottom:10px;background:#fff">
         <div class="row" style="margin:0"><button class="btn blue sm" style="font-size:1rem;padding:9px 12px" type="button" onclick="openOrderInvoice('${o.id}')">Order ID: ${esc(o.id)}</button><span style="padding:5px 9px;border-radius:8px;background:${(o.status||'Pending')==='Delivered'?'#dcfce7':(o.status||'Pending')==='Cancelled'?'#fee2e2':'#dbeafe'};color:${(o.status||'Pending')==='Delivered'?'#166534':(o.status||'Pending')==='Cancelled'?'#991b1b':'#1d4ed8'};font-weight:800">${esc(o.status || 'Pending')}</span></div>
-        <div style="margin-top:6px"><small>Date: ${esc(new Date(o.createdAt || Date.now()).toLocaleDateString('en-GB'))} · Total: ৳${Number(o.total || 0).toFixed(2)}</small></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">${(o.items||[]).map(it=>`<span class="order-item-row" style="display:inline-flex;align-items:center;gap:6px">${it.image ? `<img src="${esc(it.image)}" style="width:42px;height:42px;object-fit:contain">` : '💊'}${esc(it.name)} × ${Number(it.qty||1)}</span>`).join('')}</div>
+        <div style="margin-top:6px"><small>Date: ${esc(new Date(o.createdAt || Date.now()).toLocaleDateString('en-GB'))} · Total: ৳${Number(o.netTotal ?? o.total ?? 0).toFixed(2)}</small></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">${(o.items||[]).map(it=>`<span class="order-item-row" style="display:inline-flex;align-items:center;gap:6px">${it.image ? `<img src="${esc(it.image)}" style="width:42px;height:42px;object-fit:contain">` : '💊'}${esc(it.name)} × ${Number(it.qty||1)}</span>`).join('')}</div>
         <div style="margin-top:8px"><button class="btn blue sm" type="button" onclick="openOrderInvoice('${o.id}')">Open Invoice</button></div>
       </div>
     `).join('') : '<p>কোনো Order পাওয়া যায়নি।</p>'}
@@ -1423,7 +1425,7 @@ window.renderDashboardOrders = () => {
     return `
       <div class="admin-item">
         <div style="flex:1;min-width:260px">
-          <button class="btn blue sm" type="button" onclick="openOrderInvoice('${o.id}')">Order ID: ${esc(o.id)}</button> · <b>${esc(o.customer || '')}</b> · ৳${Number(o.total || 0).toFixed(2)}
+          <button class="btn blue sm" type="button" onclick="openOrderInvoice('${o.id}')">Order ID: ${esc(o.id)}</button> · <b>${esc(o.customer || '')}</b> · ৳${Number(o.netTotal ?? o.total ?? 0).toFixed(2)}
           ${o.customerId ? `<br><small>Customer ID: ${esc(o.customerId)}</small>` : ''}
           <br><small>${esc(o.phone || '')} · Date: ${esc(new Date(o.deliveredAt || o.createdAt || Date.now()).toLocaleString('en-GB'))}</small>
           <div style="margin-top:6px">
@@ -1639,7 +1641,7 @@ function renderCancelledArchive() {
     .filter(o => { const day=String(o.cancelledAt || o.createdAt || '').slice(0,10); return (!from||day>=from)&&(!to||day<=to); });
   const totalAmt = list.reduce((s, o) => s + Number(o.total || 0), 0);
   $('cancelledArchiveList').innerHTML = `
-    ${list.map(o => `<div class="admin-item"><div><b>${esc(o.invoiceNo || o.id)}</b> · ${esc(o.customer || '')} · ৳${Number(o.total || 0).toFixed(2)}</div><div>${!o.restockApproved ? `<button class="btn green sm" type="button" onclick="approveCancelledRestock('${o.id}')">Approve & Restock</button>` : `<span class="order-item-row">✓ Restocked</span>`}</div></div>`).join('') || '<p>কোনো Cancelled Order নেই।</p>'}
+    ${list.map(o => `<div class="admin-item"><div><b>${esc(o.invoiceNo || o.id)}</b> · ${esc(o.customer || '')} · ৳${Number(o.netTotal ?? o.total ?? 0).toFixed(2)}</div><div>${!o.restockApproved ? `<button class="btn green sm" type="button" onclick="approveCancelledRestock('${o.id}')">Approve & Restock</button>` : `<span class="order-item-row">✓ Restocked</span>`}</div></div>`).join('') || '<p>কোনো Cancelled Order নেই।</p>'}
     <div class="grand-total-box">Cancelled Total Amount: ৳${totalAmt.toFixed(2)}</div>
   `;
 }
@@ -1678,7 +1680,7 @@ window.renderSellReport = () => {
     });
   const grandTotal = rows.reduce((sum, o) => sum + Number(o.total || 0), 0);
   $('sellReportContainer').innerHTML = rows.length
-    ? `<table class="sell-table"><thead><tr><th>Date</th><th>Invoice</th><th>Customer</th><th>Phone</th><th>Amount (৳)</th></tr></thead><tbody>${rows.map(o => `<tr><td>${esc(new Date(o.deliveredAt || o.createdAt || Date.now()).toLocaleDateString('en-GB'))}</td><td>${esc(o.invoiceNo || o.id)}</td><td>${esc(o.customer || '')}</td><td>${esc(o.phone || '')}</td><td>৳${Number(o.total || 0).toFixed(2)}</td></tr>`).join('')}</tbody></table><div class="grand-total-box">Grand Total: ৳${grandTotal.toFixed(2)}</div>`
+    ? `<table class="sell-table"><thead><tr><th>Date</th><th>Invoice</th><th>Customer</th><th>Phone</th><th>Amount (৳)</th></tr></thead><tbody>${rows.map(o => `<tr><td>${esc(new Date(o.deliveredAt || o.createdAt || Date.now()).toLocaleDateString('en-GB'))}</td><td>${esc(o.invoiceNo || o.id)}</td><td>${esc(o.customer || '')}</td><td>${esc(o.phone || '')}</td><td>৳${Number(o.netTotal ?? o.total ?? 0).toFixed(2)}</td></tr>`).join('')}</tbody></table><div class="grand-total-box">Grand Total: ৳${grandTotal.toFixed(2)}</div>`
     : `<p>কোনো Delivered Order পাওয়া যায়নি।</p><div class="grand-total-box">Grand Total: ৳${grandTotal.toFixed(2)}</div>`;
 };
 

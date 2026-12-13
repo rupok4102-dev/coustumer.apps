@@ -123,7 +123,8 @@ dialog::backdrop{background:#061a33b8}
   </div>
   <button class="btn green" type="button" onclick="installMDHApp()">📲 Install App</button>
   <button class="btn" type="button" onclick="toggleNavDrawer();openRegisterDialog()">Register</button>
-  <button class="btn blue" type="button" onclick="toggleNavDrawer();openCustomerPortal()">My Profile & My Orders</button>
+  <button class="btn blue" type="button" onclick="toggleNavDrawer();openCustomerProfile()">👤 My Profile</button>
+  <button class="btn orange" type="button" onclick="toggleNavDrawer();openCustomerOrders()">📦 My Orders</button>
   <button class="btn alt" type="button" onclick="toggleNavDrawer();openCustomerNotifications()">🔔 Notifications</button>
   <button class="btn dark" type="button" onclick="toggleNavDrawer();closeAdmin();scrollTo(0,0)">Home</button>
 </aside>
@@ -143,7 +144,8 @@ dialog::backdrop{background:#061a33b8}
   <div id="storeView" class="hide">
     <div class="row" style="margin:0 0 12px">
       <p id="customerBadge" style="margin:0;font-weight:700;color:#ff9e44"></p>
-      <button id="customerPortalBtn" class="btn blue sm hide" type="button" onclick="openCustomerPortal()">My Profile & Orders</button>
+      <button id="customerProfileBtn" class="btn blue sm hide" type="button" onclick="openCustomerProfile()">👤 My Profile</button>
+      <button id="customerOrdersBtn" class="btn orange sm hide" type="button" onclick="openCustomerOrders()">📦 My Orders</button>
       <button id="customerNotifyBtn" class="btn alt sm hide" type="button" onclick="openCustomerNotifications()">🔔 Notifications <span id="customerNotifyCount">0</span></button>
     </div>
     <input id="search" class="search" placeholder="পণ্য খুঁজুন..." oninput="renderProducts()">
@@ -441,12 +443,13 @@ dialog::backdrop{background:#061a33b8}
   <p id="customerIdentity" style="font-weight:700"></p>
 </dialog>
 
-<dialog id="customerPortalDialog">
-  <div class="row">
-    <h2 style="margin:0">Customer ID & My Orders</h2>
-    <button class="btn red sm" type="button" onclick="customerPortalDialog.close()">Close</button>
-  </div>
-  <div id="customerPortalContent" style="margin-top:12px"></div>
+<dialog id="customerProfileDialog">
+  <div class="row"><h2 style="margin:0;color:#1d4ed8">👤 My Profile</h2><button class="btn red sm" type="button" onclick="customerProfileDialog.close()">Close</button></div>
+  <div id="customerProfileContent" style="margin-top:12px"></div>
+</dialog>
+<dialog id="customerOrdersDialog">
+  <div class="row"><h2 style="margin:0;color:#1d4ed8">📦 My Orders</h2><button class="btn red sm" type="button" onclick="customerOrdersDialog.close()">Close</button></div>
+  <div id="customerOrdersContent" style="margin-top:12px"></div>
 </dialog>
 
 <dialog id="customerNotificationDialog"><div class="row"><h2>🔔 Notifications</h2><button class="btn red sm" onclick="customerNotificationDialog.close()">Close</button></div><div id="customerNotificationContent"></div></dialog>
@@ -482,7 +485,8 @@ dialog::backdrop{background:#061a33b8}
   <button type="button" onclick="closeAdmin();scrollTo(0,0)">⌂<small>Home</small></button>
   <button type="button" onclick="closeAdmin();document.getElementById('products').scrollIntoView({behavior:'smooth'})">▦<small>Products</small></button>
   <button type="button" onclick="openCart()">🛒<small>Cart</small></button>
-  <button type="button" onclick="showAdmin()">♙<small>Admin</small></button>
+  <button type="button" onclick="openCustomerProfile()">👤<small>Profile</small></button>
+  <button type="button" onclick="openCustomerOrders()">📦<small>Orders</small></button>
 </nav>
 
 <script type="module">
@@ -649,17 +653,29 @@ setPurchaseCurrentMonth();
 
 window.toggleNavDrawer = () => $('navDrawer')?.classList.toggle('hide');
 
-onSnapshot(collection(db, 'products'), snap => {
-  productsData = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-  renderProducts();
-  populatePurchaseSelect();
-  if (admin) {
-    renderDashboardProducts();
-    renderDashboardOrders();
-    renderStockTab();
+let productsUnsub = null;
+function startProductsListener(sourceDb) {
+  if (productsUnsub) productsUnsub();
+  productsUnsub = onSnapshot(collection(sourceDb, 'products'), snap => {
+    productsData = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    renderProducts();
+    if (typeof populatePurchaseSelect === 'function') populatePurchaseSelect();
+    if (admin) { renderDashboardProducts(); renderDashboardOrders(); renderStockTab(); }
+  }, err => {
+    console.error('Products load failed:', err);
+    const target = $('products');
+    if (target) target.innerHTML = `<p class="empty">পণ্য লোড হয়নি: ${esc(err.code || '')} ${esc(err.message || 'Firebase Rules / Internet পরীক্ষা করুন।')}</p>`;
+  });
+}
+// Customer storefront reads through the Firebase app authenticated by customer login.
+onAuthStateChanged(customerAuth, user => {
+  if (document.documentElement.dataset.appMode === 'admin') startProductsListener(db);
+  else if (user) startProductsListener(customerDb);
+  else {
+    if (productsUnsub) { productsUnsub(); productsUnsub = null; }
+    productsData = [];
+    if ($('products')) $('products').innerHTML = '<p class="empty">পণ্য দেখতে Customer Login করুন।</p>';
   }
-}, err => {
-  $('products').innerHTML = `<p class="empty">পণ্য লোড হয়নি: ${esc(err.message)}</p>`;
 });
 
 onSnapshot(doc(db, 'settings', 'authorize'), snap => {
@@ -1150,14 +1166,16 @@ function updateCustomerUI() {
   if (approved) {
     $('customerBadge').textContent = 'Customer ID: ' + activeCustomer.customerId + ' | ' + activeCustomer.name;
     $('registerHeaderBtn').textContent = activeCustomer.customerId;
-    $('customerPortalBtn')?.classList.remove('hide');
+    $('customerProfileBtn')?.classList.remove('hide');
+    $('customerOrdersBtn')?.classList.remove('hide');
     $('customerNotifyBtn')?.classList.remove('hide');
     updateCustomerNotificationCount();
     startCustomerOrdersListener();
   } else {
     $('customerBadge').textContent = '';
     $('registerHeaderBtn').textContent = 'Register';
-    $('customerPortalBtn')?.classList.add('hide');
+    $('customerProfileBtn')?.classList.add('hide');
+    $('customerOrdersBtn')?.classList.add('hide');
     $('customerNotifyBtn')?.classList.add('hide');
     if (customerOrdersUnsub) { customerOrdersUnsub(); customerOrdersUnsub = null; }
     customerOrderDocs = [];
@@ -1168,43 +1186,39 @@ function startCustomerOrdersListener() {
   if (customerOrdersUnsub) customerOrdersUnsub();
   customerOrdersUnsub = onSnapshot(query(collection(customerDb, 'orders'), where('customerUid', '==', activeCustomer.uid)), snap => {
     customerOrderDocs = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a,b) => String(b.createdAt||'').localeCompare(String(a.createdAt||'')));
-    if ($('customerPortalDialog').open) renderCustomerPortalModal();
+    if ($('customerOrdersDialog').open) renderCustomerOrdersModal();
     watchCustomerOrderNotices(customerOrderDocs);
     updateCustomerNotificationCount();
-  }, err => { console.warn('Customer orders listener:', err); const box=$('customerPortalContent'); if(box) box.insertAdjacentHTML('beforeend', `<p style="color:#dc2626">Order History লোড হয়নি: ${esc(err.message)}</p>`); });
+  }, err => { console.warn('Customer orders listener:', err); const box=$('customerOrdersContent'); if(box) box.insertAdjacentHTML('beforeend', `<p style="color:#dc2626">Order History লোড হয়নি: ${esc(err.message)}</p>`); });
 }
 
-window.openCustomerPortal = () => {
-  if (!activeCustomer) {
-    openRegisterDialog();
-    $('customerMsg').textContent = 'Customer ID, Profile ও My Orders দেখতে প্রথমে Approved Customer হিসেবে Login করুন।';
-    return;
-  }
-  renderCustomerPortalModal();
-  $('customerPortalDialog').showModal();
+window.openCustomerPortal = () => window.openCustomerProfile();
+window.openCustomerProfile = () => {
+  if (!activeCustomer) { openRegisterDialog(); $('customerMsg').textContent = 'Profile দেখতে Approved Customer হিসেবে Login করুন।'; return; }
+  renderCustomerProfileModal(); $('customerProfileDialog').showModal();
 };
-
-function renderCustomerPortalModal() {
+window.openCustomerOrders = () => {
+  if (!activeCustomer) { openRegisterDialog(); $('customerMsg').textContent = 'My Orders দেখতে Approved Customer হিসেবে Login করুন।'; return; }
+  renderCustomerOrdersModal(); $('customerOrdersDialog').showModal();
+};
+function renderCustomerProfileModal() {
   if (!activeCustomer) return;
-  $('customerPortalContent').innerHTML = `
-    <div style="background:#f8fafc;padding:12px;border-radius:10px;border:1px solid #cbd5e1;margin-bottom:14px">
-      <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>Customer ID: ${esc(activeCustomer.customerId)}</b><span style="color:#15803d;font-weight:700">● ${esc(activeCustomer.status || 'Approved')}</span></div>
-      <div class="form" style="margin-top:10px">
-        <input id="cpName" value="${esc(activeCustomer.name || '')}" placeholder="নাম">
-        <input id="cpPhone" value="${esc(activeCustomer.phone || '')}" placeholder="ফোন নম্বর" readonly>
-        <input id="cpAddress" value="${esc(activeCustomer.address || '')}" placeholder="ঠিকানা">
-      </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn blue sm" type="button" onclick="updateCustomerProfile()">Update Profile</button><button class="btn alt sm" type="button" onclick="enableCustomerNotifications()">Enable Notifications</button><button class="btn red sm" type="button" onclick="logoutCustomer()">Logout</button></div>
-    </div>
-    <h3 style="color:#1d4ed8">📦 My Orders & Status</h3>
-    ${customerOrderDocs.length ? customerOrderDocs.map(o => `
-      <div style="border:1px solid #cbd5e1;border-radius:10px;padding:10px;margin-bottom:10px;background:#fff">
-        <div class="row" style="margin:0"><button class="btn blue sm" style="font-size:1rem;padding:9px 12px" type="button" onclick="openOrderInvoice('${o.id}')">Order ID: ${esc(o.id)}</button><span style="padding:5px 9px;border-radius:8px;background:${(o.status||'Pending')==='Delivered'?'#dcfce7':(o.status||'Pending')==='Cancelled'?'#fee2e2':'#dbeafe'};color:${(o.status||'Pending')==='Delivered'?'#166534':(o.status||'Pending')==='Cancelled'?'#991b1b':'#1d4ed8'};font-weight:800">${esc(o.status || 'Pending')}</span></div>
-        <div style="margin-top:6px"><small>Date: ${esc(new Date(o.createdAt || Date.now()).toLocaleDateString('en-GB'))} · Total: ৳${Number(o.netTotal ?? o.total ?? 0).toFixed(2)}</small></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">${(o.items||[]).map(it=>`<span class="order-item-row" style="display:inline-flex;align-items:center;gap:6px">${it.image ? `<img src="${esc(it.image)}" style="width:42px;height:42px;object-fit:contain">` : '💊'}${esc(it.name)} × ${Number(it.qty||1)}</span>`).join('')}</div>
-        <div style="margin-top:8px"><button class="btn blue sm" type="button" onclick="openOrderInvoice('${o.id}')">Open Invoice</button></div>
-      </div>
-    `).join('') : '<p>কোনো Order পাওয়া যায়নি।</p>'}
-  `;
+  $('customerProfileContent').innerHTML = `
+    <div style="background:#f8fafc;padding:14px;border-radius:12px;border:1px solid #cbd5e1">
+      <b>Customer ID: ${esc(activeCustomer.customerId)}</b><p style="color:#15803d;font-weight:700">● ${esc(activeCustomer.status || 'Approved')}</p>
+      <div class="form"><input id="cpName" value="${esc(activeCustomer.name || '')}" placeholder="নাম"><input id="cpPhone" value="${esc(activeCustomer.phone || '')}" placeholder="ফোন নম্বর" readonly><input id="cpAddress" value="${esc(activeCustomer.address || '')}" placeholder="ঠিকানা"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn blue" type="button" onclick="updateCustomerProfile()">Update Profile</button><button class="btn alt" type="button" onclick="enableCustomerNotifications()">Enable Notifications</button><button class="btn red" type="button" onclick="logoutCustomer()">Logout</button></div>
+    </div>`;
+}
+function renderCustomerOrdersModal() {
+  if (!activeCustomer) return;
+  $('customerOrdersContent').innerHTML = customerOrderDocs.length ? customerOrderDocs.map(o => `
+    <div style="border:1px solid #cbd5e1;border-radius:12px;padding:12px;margin-bottom:10px;background:#fff">
+      <div class="row" style="margin:0"><b>Order ID: ${esc(o.invoiceNo || o.id)}</b><span style="padding:5px 9px;border-radius:8px;background:${(o.status||'Pending')==='Delivered'?'#dcfce7':(o.status||'Pending')==='Cancelled'?'#fee2e2':'#dbeafe'};font-weight:800">${esc(o.status || 'Pending')}</span></div>
+      <small>Date: ${esc(new Date(o.createdAt || Date.now()).toLocaleDateString('en-GB'))} · Total: ৳${Number(o.netTotal ?? o.total ?? 0).toFixed(2)}</small>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0">${(o.items||[]).map(it=>`<span class="order-item-row">${esc(it.name)} × ${Number(it.qty||1)}</span>`).join('')}</div>
+      <button class="btn blue sm" type="button" onclick="openOrderInvoice('${o.id}')">Open Online Invoice</button>
+    </div>`).join('') : '<p class="empty">এখনো কোনো Order পাওয়া যায়নি।</p>';
 }
 
 
@@ -1226,7 +1240,7 @@ window.updateCustomerProfile = async () => {
   await updateDoc(doc(customerDb, 'customers', activeCustomer.uid), { name, address, updatedAt: new Date().toISOString() });
   activeCustomer = { ...activeCustomer, name, address };
   updateCustomerUI();
-  renderCustomerPortalModal();
+  renderCustomerProfileModal();
   alert('Profile আপডেট হয়েছে।');
 };
 

@@ -491,7 +491,7 @@ dialog::backdrop{background:#061a33b8}
 
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot, query, orderBy, where, setDoc, getDoc, increment, runTransaction } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot, query, orderBy, where, setDoc, getDoc, getDocs, increment, runTransaction } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged, createUserWithEmailAndPassword, browserLocalPersistence, setPersistence } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 
 const firebaseConfig = {
@@ -654,18 +654,19 @@ setPurchaseCurrentMonth();
 window.toggleNavDrawer = () => $('navDrawer')?.classList.toggle('hide');
 
 let productsUnsub = null;
-function startProductsListener(sourceDb) {
-  if (productsUnsub) productsUnsub();
-  productsUnsub = onSnapshot(collection(sourceDb, 'products'), snap => {
+async function startProductsListener(sourceDb) {
+  if (productsUnsub) { productsUnsub(); productsUnsub = null; }
+  try {
+    const snap = await getDocs(collection(sourceDb, 'products'));
     productsData = snap.docs.map(d => ({ id: d.id, ...d.data() }));
     renderProducts();
     if (typeof populatePurchaseSelect === 'function') populatePurchaseSelect();
     if (admin) { renderDashboardProducts(); renderDashboardOrders(); renderStockTab(); }
-  }, err => {
+  } catch (err) {
     console.error('Products load failed:', err);
     const target = $('products');
     if (target) target.innerHTML = `<p class="empty">পণ্য লোড হয়নি: ${esc(err.code || '')} ${esc(err.message || 'Firebase Rules / Internet পরীক্ষা করুন।')}</p>`;
-  });
+  }
 }
 // Customer storefront reads through the Firebase app authenticated by customer login.
 onAuthStateChanged(customerAuth, user => {
@@ -678,10 +679,9 @@ onAuthStateChanged(customerAuth, user => {
   }
 });
 
-onSnapshot(doc(db, 'settings', 'authorize'), snap => {
-  if (snap.exists()) { const data=snap.data(); authorizeProfiles=Array.isArray(data.profiles)?data.profiles:(data.name?[{name:data.name,post:data.post,pic:data.pic}]:[]); renderAuthorizePreview();
-  }
-}, () => {});
+getDoc(doc(db, 'settings', 'authorize')).then(snap => {
+  if (snap.exists()) { const data=snap.data(); authorizeProfiles=Array.isArray(data.profiles)?data.profiles:(data.name?[{name:data.name,post:data.post,pic:data.pic}]:[]); renderAuthorizePreview(); }
+}).catch(() => {});
 
 onAuthStateChanged(auth, async user => {
   if (appMode === 'delivery') {
@@ -1182,14 +1182,19 @@ function updateCustomerUI() {
   }
 }
 
-function startCustomerOrdersListener() {
-  if (customerOrdersUnsub) customerOrdersUnsub();
-  customerOrdersUnsub = onSnapshot(query(collection(customerDb, 'orders'), where('customerUid', '==', activeCustomer.uid)), snap => {
+async function startCustomerOrdersListener() {
+  if (customerOrdersUnsub) { customerOrdersUnsub(); customerOrdersUnsub = null; }
+  try {
+    const snap = await getDocs(query(collection(customerDb, 'orders'), where('customerUid', '==', activeCustomer.uid)));
     customerOrderDocs = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a,b) => String(b.createdAt||'').localeCompare(String(a.createdAt||'')));
     if ($('customerOrdersDialog').open) renderCustomerOrdersModal();
     watchCustomerOrderNotices(customerOrderDocs);
     updateCustomerNotificationCount();
-  }, err => { console.warn('Customer orders listener:', err); const box=$('customerOrdersContent'); if(box) box.insertAdjacentHTML('beforeend', `<p style="color:#dc2626">Order History লোড হয়নি: ${esc(err.message)}</p>`); });
+  } catch (err) {
+    console.warn('Customer orders load failed:', err);
+    const box=$('customerOrdersContent');
+    if(box) box.insertAdjacentHTML('beforeend', `<p style="color:#dc2626">Order History লোড হয়নি: ${esc(err.message)}</p>`);
+  }
 }
 
 window.openCustomerPortal = () => window.openCustomerProfile();
@@ -1315,27 +1320,21 @@ onAuthStateChanged(customerAuth, async user => {
   }
   try {
     await customerPersistenceReady;
-    customerProfileUnsub = onSnapshot(doc(customerDb, 'customers', user.uid), snap => {
-      if (!snap.exists()) {
-        activeCustomer = null;
-        customerGateStatus = 'profile-error';
-      } else {
-        const profile = snap.data();
-        if (profile.status === 'Approved' && profile.customerId) {
-          activeCustomer = { uid: user.uid, ...profile };
-          customerGateStatus = 'approved';
-        } else {
-          activeCustomer = null;
-          customerGateStatus = profile.status === 'Rejected' ? 'rejected' : 'pending';
-        }
-      }
-      updateCustomerUI();
-    }, err => {
-      console.warn('Customer profile listener:', err.message);
+    const profileSnap = await getDoc(doc(customerDb, 'customers', user.uid));
+    if (!profileSnap.exists()) {
       activeCustomer = null;
       customerGateStatus = 'profile-error';
-      updateCustomerUI();
-    });
+    } else {
+      const profile = profileSnap.data();
+      if (profile.status === 'Approved' && profile.customerId) {
+        activeCustomer = { uid: user.uid, ...profile };
+        customerGateStatus = 'approved';
+      } else {
+        activeCustomer = null;
+        customerGateStatus = profile.status === 'Rejected' ? 'rejected' : 'pending';
+      }
+    }
+    updateCustomerUI();
   } catch (e) {
     console.warn('Customer session restore:', e.message);
     activeCustomer = null;

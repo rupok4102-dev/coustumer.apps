@@ -100,105 +100,17 @@ dialog::backdrop{background:#061a33b8}
 }
 
 
-
-/* ===== MDH Premium visual refinement (visual-only; app logic/data unchanged) ===== */
-:root{
- --mdh-ink:#102b4c;--mdh-deep:#061a33;--mdh-blue:#1559a5;--mdh-accent:#3b82f6;
- --mdh-glass:rgba(255,255,255,.94);--mdh-line:rgba(112,153,202,.34);
- --mdh-shadow:0 14px 34px rgba(6,26,51,.13);
-}
-html{scroll-behavior:smooth}
-body{
- font-family:Inter,system-ui,'Noto Sans Bengali',sans-serif;
- background:linear-gradient(180deg,#071d38 0,#123d70 205px,#edf4ff 205px,#f5f8fe 100%)!important;
- color:var(--mdh-ink);-webkit-font-smoothing:antialiased;
-}
-header{
- padding:16px max(4%,calc((100% - 1240px)/2));
- background:linear-gradient(112deg,#041329 0%,#0b2b52 52%,#1b5592 100%)!important;
- border-bottom:1px solid rgba(147,197,253,.35)!important;
- box-shadow:0 10px 30px rgba(2,16,36,.24)!important;
-}
-header h1{font-size:clamp(1.12rem,2.4vw,1.55rem);font-weight:850;letter-spacing:-.035em}
-header small{letter-spacing:.01em}
-header .btn{min-height:40px}
-.wrap{max-width:1280px;padding:22px 18px}
-.panel,dialog,.customer-access-card{
- border:1px solid var(--mdh-line)!important;border-radius:20px!important;
- box-shadow:var(--mdh-shadow)!important;
-}
-.card{
- border:1px solid rgba(112,153,202,.35)!important;border-radius:18px!important;
- box-shadow:0 8px 22px rgba(6,26,51,.075)!important;
- transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
-}
-.card:hover{transform:translateY(-3px);box-shadow:0 16px 30px rgba(6,26,51,.14)!important;border-color:#6ea3df!important}
-.photo{background:linear-gradient(145deg,#fff,#edf5ff)!important}
-.card h3{font-weight:750;letter-spacing:-.015em}
-.search,input,textarea,select{
- border-radius:12px!important;border-color:#b7cce6!important;
- box-shadow:0 2px 7px rgba(15,53,94,.035);
-}
-.search{padding:15px 20px!important;box-shadow:0 8px 22px rgba(6,26,51,.07)!important}
-input:focus,textarea:focus,select:focus,.search:focus{outline:3px solid rgba(59,130,246,.18)!important}
-.btn,.plus{
- border-radius:12px!important;font-weight:750;letter-spacing:.005em;
- box-shadow:0 5px 12px rgba(21,89,165,.16)!important;
- transition:transform .15s ease,filter .15s ease,box-shadow .15s ease;
-}
-.btn:hover,.plus:hover{filter:brightness(1.06);transform:translateY(-1px);box-shadow:0 8px 17px rgba(21,89,165,.22)!important}
-.btn:active,.plus:active{transform:translateY(0)}
-.btn.alt{box-shadow:none!important}
-.category{margin:22px 0 16px}
-.category h2{font-size:1.12rem;font-weight:850;letter-spacing:-.02em;padding:8px 0 8px 13px}
-.category h2 small{font-size:.78rem;font-weight:650;color:#6683a5}
-.bottom{
- padding:9px 8px calc(9px + env(safe-area-inset-bottom));
- background:rgba(5,25,49,.97)!important;backdrop-filter:blur(16px);
- border-top:1px solid rgba(147,197,253,.28)!important;
- box-shadow:0 -8px 26px rgba(6,26,51,.18)!important;
-}
-.bottom button{min-width:54px;padding:3px 8px;border-radius:12px;transition:background .15s ease}
-.bottom button:hover{background:rgba(147,197,253,.13)}
-.bottom small{font-weight:650;letter-spacing:.01em}
-.nav-drawer{box-shadow:12px 0 36px rgba(2,16,36,.28)!important}
-.nav-drawer button{border-radius:12px!important}
-.customer-access-gate{backdrop-filter:blur(5px)}
-.customer-access-card{padding:32px 24px!important}
-.customer-access-card h2{font-weight:850;letter-spacing:-.035em}
-.customer-access-card button{min-height:46px}
-.stock-out-badge{border-radius:8px!important;box-shadow:0 3px 9px rgba(127,29,29,.18)}
-.empty{border-radius:16px!important}
-dialog{box-shadow:0 24px 80px rgba(2,16,36,.32)!important}
-@media(max-width:600px){
- .wrap{padding:14px 12px 96px}
- header{padding:12px 12px}
- .header-top{gap:9px}
- header h1{font-size:1.08rem}
- .grid{gap:10px!important}
- .card{border-radius:15px!important}
- .photo{height:142px!important;min-height:142px!important;padding:7px}
- .card h3{padding:10px 10px 7px!important;font-size:.86rem!important}
- .buy{padding:0 10px!important}
- .price{font-size:1rem}
- .plus{width:38px;height:38px}
- .panel{padding:14px!important}
- .bottom{justify-content:space-around}
-}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
-
-
-/* Campaign images: full-width, uncropped, crisp and responsive */
-.mdh-campaign-panel{width:100%;padding:clamp(10px,2vw,20px)!important;border:1px solid #b9d4f5!important;border-radius:18px!important;background:#f7fbff!important;overflow:hidden}
-.mdh-campaign-title{margin:0 0 12px;color:#123b70;font-size:clamp(1.1rem,2.8vw,1.55rem)}
-.mdh-campaign-item{padding:12px 0 16px;border-bottom:1px solid #d5e5f8}
-.mdh-campaign-item:last-child{border-bottom:0}
+/* Campaign display: full-width, clear and never crop uploaded artwork */
+.mdh-campaign-panel{display:block!important;width:100%;margin:12px 0 18px!important;padding:clamp(10px,2.5vw,22px)!important;border:1px solid #b9d4f5!important;border-radius:18px!important;background:#f7fbff!important;box-shadow:0 8px 24px #123b7818!important;overflow:hidden}
+.mdh-campaign-panel>h3{font-size:clamp(1.15rem,3vw,1.55rem);color:#123b70;margin:0 0 12px!important}
+.mdh-campaign-item{padding:12px 0 16px;border-bottom:1px solid #d5e5f8}.mdh-campaign-item:last-child{border-bottom:0}
 .mdh-campaign-item h3{margin:0 0 8px;color:#123b70;font-size:clamp(1rem,2.5vw,1.25rem)}
 .mdh-campaign-item p{margin:0 0 10px;line-height:1.6;color:#294b70;white-space:pre-wrap}
-.mdh-campaign-images{display:flex;flex-direction:column;gap:12px;width:100%;align-items:center}
-.mdh-campaign-images a{display:block;width:100%;max-width:900px;background:#fff;border:1px solid #d5e5f8;border-radius:12px;overflow:hidden;text-align:center}
-.mdh-campaign-images img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain;object-position:center;background:#fff}
-@media(max-width:600px){.mdh-campaign-panel{padding:9px!important;margin-left:0;margin-right:0;border-radius:13px!important}.mdh-campaign-images{gap:9px}.mdh-campaign-images a{max-width:none;border-radius:9px}.mdh-campaign-images img{width:100%;height:auto;max-height:82vh;object-fit:contain}.mdh-campaign-item{padding:9px 0 12px}}
+.mdh-campaign-images{display:flex;flex-direction:column;gap:12px;width:100%;align-items:stretch}
+.mdh-campaign-images a{display:block;width:100%;background:#fff;border:1px solid #d5e5f8;border-radius:12px;overflow:hidden;text-align:center}
+.mdh-campaign-images img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;object-position:center;background:#fff}
+.mdh-campaign-error{padding:12px;background:#fff4e5;border:1px solid #f0c27a;border-radius:10px;color:#7c3d00}
+@media(max-width:600px){.mdh-campaign-panel{padding:9px!important;border-radius:12px!important}.mdh-campaign-images{gap:9px}.mdh-campaign-images a{border-radius:9px}.mdh-campaign-images img{width:100%;height:auto;max-height:none;object-fit:contain}.mdh-campaign-item{padding:9px 0 12px}}
 
 </style>
 </head>
@@ -249,7 +161,7 @@ dialog{box-shadow:0 24px 80px rgba(2,16,36,.32)!important}
       <button id="customerOrdersBtn" class="btn orange sm hide" type="button" onclick="openCustomerOrders()">📦 My Orders</button>
       <button id="customerNotifyBtn" class="btn alt sm hide" type="button" onclick="openCustomerNotifications()">🔔 Notifications <span id="customerNotifyCount">0</span></button>
     </div>
-    <section id="publicNoticeDisplay" class="panel mdh-campaign-panel" style="display:none;margin-bottom:16px"><h2 class="mdh-campaign-title">📢 বিশেষ ঘোষণা ও ক্যাম্পেইন</h2><div id="customerPublicNotices"></div></section>
+    <section id="publicNoticeDisplay" class="panel mdh-campaign-panel" style="display:none;margin-bottom:14px"><h3 style="margin-top:0">📢 বিশেষ ঘোষণা ও ক্যাম্পেইন</h3><div id="customerPublicNotices"></div></section>
     <input id="search" class="search" placeholder="পণ্য খুঁজুন..." oninput="renderProducts()">
     <div id="products" class="grid"><p class="empty">পণ্য লোড হচ্ছে...</p></div>
   </div>
@@ -646,8 +558,24 @@ let customerGateStatus = "signed-out";
 let deferredInstallPrompt = null;
 
 let publicNoticeUnsub=null;
-function startPublicNoticeListener(){if(publicNoticeUnsub)return;publicNoticeUnsub=onSnapshot(collection(db,'publicNotices'),snap=>{const notices=snap.docs.map(d=>({id:d.id,...d.data()})).filter(n=>n.status==='approved'&&n.active===true).sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||'')));const box=$('customerPublicNotices'),wrap=$('publicNoticeDisplay');if(!box||!wrap)return;wrap.style.display=notices.length?'block':'none';box.innerHTML=notices.map(n=>{const urls=[...(Array.isArray(n.images)?n.images:[]),...(Array.isArray(n.imageUrls)?n.imageUrls:[]),...(n.imageUrl?[n.imageUrl]:[])].filter((u,i,a)=>typeof u==='string'&&/^https:\/\//i.test(u)&&a.indexOf(u)===i);return `<article class=\"mdh-campaign-item\"><h3>${esc(n.title||'ঘোষণা')}</h3>${n.text?`<p>${esc(n.text)}</p>`:''}<div class=\"mdh-campaign-images\">${urls.map(u=>`<a href=\"${esc(u)}\" target=\"_blank\" rel=\"noopener noreferrer\"><img src=\"${esc(u)}\" alt=\"ক্যাম্পেইনের ছবি\" loading=\"lazy\"></a>`).join('')}</div></article>`;}).join('');},e=>console.warn('Public notices unavailable',e));}
-startPublicNoticeListener();
+function stopPublicNoticeListener(){if(publicNoticeUnsub){publicNoticeUnsub();publicNoticeUnsub=null;}}
+function startPublicNoticeListener(){
+ if(publicNoticeUnsub || !activeCustomer || activeCustomer.status!=='Approved' || !activeCustomer.customerId)return;
+ // Read notices with the authenticated Customer Firebase session (not the signed-out default app).
+ publicNoticeUnsub=onSnapshot(collection(customerDb,'publicNotices'),snap=>{
+  const notices=snap.docs.map(d=>({id:d.id,...d.data()}))
+   .filter(n=>n.status==='approved' && n.active===true)
+   .sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||'')));
+  const box=$('customerPublicNotices'),wrap=$('publicNoticeDisplay');
+  if(!box||!wrap)return;
+  wrap.style.display=notices.length?'block':'none';
+  box.innerHTML=notices.map(n=>{
+   const urls=[...(Array.isArray(n.images)?n.images:[]),...(Array.isArray(n.imageUrls)?n.imageUrls:[]),...(n.imageUrl?[n.imageUrl]:[])]
+    .filter((u,i,a)=>typeof u==='string' && /^https:\/\//i.test(u) && a.indexOf(u)===i);
+   return `<article class="mdh-campaign-item"><h3>${esc(n.title||'ঘোষণা')}</h3>${n.text?`<p>${esc(n.text)}</p>`:''}<div class="mdh-campaign-images">${urls.map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer"><img src="${esc(u)}" alt="ক্যাম্পেইনের ছবি" loading="lazy"></a>`).join('')}</div></article>`;
+  }).join('');
+ },e=>{console.error('Campaign listener failed:',e);const box=$('customerPublicNotices'),wrap=$('publicNoticeDisplay');if(wrap)wrap.style.display='block';if(box)box.innerHTML='<p class="mdh-campaign-error">ক্যাম্পেইন লোড হয়নি। Firebase Rules-এ Approved Customer-এর publicNotices Read অনুমতি পরীক্ষা করুন।</p>';});
+}
 
 const $ = id => document.getElementById(id);
 function esc(s) {
@@ -1270,6 +1198,7 @@ function updateCustomerUI() {
     }
   }
   if (approved) {
+    startPublicNoticeListener();
     $('customerBadge').textContent = 'Customer ID: ' + activeCustomer.customerId + ' | ' + activeCustomer.name;
     $('registerHeaderBtn').textContent = activeCustomer.customerId;
     $('customerProfileBtn')?.classList.remove('hide');
@@ -1278,6 +1207,7 @@ function updateCustomerUI() {
     updateCustomerNotificationCount();
     startCustomerOrdersListener();
   } else {
+    stopPublicNoticeListener();
     $('customerBadge').textContent = '';
     $('registerHeaderBtn').textContent = 'Register';
     $('customerProfileBtn')?.classList.add('hide');

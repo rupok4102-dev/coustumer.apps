@@ -187,6 +187,12 @@ dialog{box-shadow:0 24px 80px rgba(2,16,36,.32)!important}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 
+ .card-qty-control{display:flex;align-items:center;gap:8px;padding:4px;border:1px solid #8fb3df;border-radius:12px;background:#eaf3ff}
+.card-qty-control button{width:32px;height:32px;border:0;border-radius:9px;background:linear-gradient(135deg,#1559a5,#2563eb);color:#fff;font-size:1.25rem;font-weight:800;cursor:pointer}
+.card-qty-control button:disabled{opacity:.4;cursor:not-allowed}
+.card-qty-control strong{min-width:18px;text-align:center;color:#0b2f5e;font-size:1rem}
+.cart-minimum-note{margin-top:8px;padding:10px 12px;border-radius:10px;background:#fff7ed;color:#9a3412;font-weight:700}
+.cart-minimum-note.ok{background:#ecfdf5;color:#047857}
 </style>
 </head>
 <body>
@@ -557,7 +563,7 @@ dialog{box-shadow:0 24px 80px rgba(2,16,36,.32)!important}
   <textarea id="custaddress" rows="2" placeholder="ডেলিভারি ঠিকানা"></textarea>
   <p id="ordermsg" style="color:#dc2626;font-weight:600"></p>
   <div class="row">
-    <button class="btn" type="button" onclick="submitOrder()">অর্ডার করুন ও Invoice দেখুন</button>
+    <button id="submitOrderBtn" class="btn" type="button" onclick="submitOrder()">অর্ডার করুন ও Invoice দেখুন</button>
     <button class="btn red" type="button" onclick="cartdialog.close()">বন্ধ</button>
   </div>
 </dialog>
@@ -889,6 +895,8 @@ window.renderProducts = () => {
           const stockNum = Number(p.stock ?? 0);
           const isInactive = String(p.status||'Active').toLowerCase()==='inactive' || p.active===false || p.isActive===false;
           const isOut = stockNum <= 0;
+          const cartItem = cart.find(x => x.id === p.id);
+          const cartQty = Number(cartItem?.qty || 0);
           return `
             <article class="card" style="${isInactive ? 'opacity:0.45;filter:grayscale(65%);' : ''}">
               ${discount ? `<div style="position:absolute;background:#ff7900;padding:5px 9px;border-radius:0 0 8px 0;font-weight:700;z-index:2">-${discount}%</div>` : ''}
@@ -904,7 +912,9 @@ window.renderProducts = () => {
                   <span class="price">৳${price.toFixed(0)} <small style="font-size:.72rem;font-weight:600">/ ${esc(unitLabel)}</small></span>
                   ${discount ? `<br><span class="old">৳${mrp.toFixed(0)}</span>` : ''}
                 </div>
-                <button class="plus" ${isOut ? 'disabled' : ''} onclick="addCart('${p.id}')">+</button>
+                ${cartQty > 0
+                  ? `<div class="card-qty-control"><button type="button" aria-label="কম পরিমাণ" onclick="changeCartQty('${p.id}',-1)">−</button><strong>${cartQty}</strong><button type="button" aria-label="বেশি পরিমাণ" ${cartQty >= stockNum ? 'disabled' : ''} onclick="changeCartQty('${p.id}',1)">+</button></div>`
+                  : `<button class="plus" ${isOut ? 'disabled' : ''} onclick="addCart('${p.id}')">+</button>`}
               </div>
             </article>
           `;
@@ -972,6 +982,7 @@ window.addCart = id => {
     });
   }
   saveCart();
+  if (typeof window.renderProducts === 'function') window.renderProducts();
 };
 
 window.openCart = () => {
@@ -987,7 +998,16 @@ window.openCart = () => {
       <div style="display:flex;align-items:center;gap:7px"><button class="btn alt sm" type="button" onclick="changeCartQty('${x.id}',-1)">−</button><b>${x.qty}</b><button class="btn blue sm" type="button" onclick="changeCartQty('${x.id}',1)">+</button><button class="btn red sm" type="button" onclick="removeCartItem('${x.id}')">✕</button></div>
     </div>
   `).join('') || '<p class="empty">আপনার Cart খালি। পছন্দের Product যোগ করুন।</p>';
-  $('total').innerHTML = '<div style="background:#eff6ff;padding:13px;border-radius:12px;color:#1e40af;font-weight:800;font-size:1.15rem">সর্বমোট: ৳' + cart.reduce((s, x) => s + x.price * x.qty, 0).toFixed(2) + '</div>';
+  const cartTotal = cart.reduce((s, x) => s + Number(x.price || 0) * Number(x.qty || 0), 0);
+  const customerMinimumApplies = !(admin && document.documentElement.dataset.appMode === 'admin');
+  const amountNeeded = Math.max(0, 1000 - cartTotal);
+  $('total').innerHTML =
+    '<div style="background:#eff6ff;padding:13px;border-radius:12px;color:#1e40af;font-weight:800;font-size:1.15rem">সর্বমোট: ৳' + cartTotal.toFixed(2) + '</div>' +
+    (customerMinimumApplies
+      ? (cartTotal >= 1000
+        ? '<div class="cart-minimum-note ok">✓ Minimum Order ৳1,000 পূর্ণ হয়েছে। এখন Order করতে পারবেন।</div>'
+        : '<div class="cart-minimum-note">Minimum Order ৳1,000 · আরও ৳' + amountNeeded.toFixed(2) + ' যোগ করুন।</div>')
+      : '');
   if (admin && document.documentElement.dataset.appMode === 'admin') {
     $('adminOrderCustomerBox')?.classList.remove('hide');
     populateAdminOrderCustomers();
@@ -996,6 +1016,12 @@ window.openCart = () => {
     $('custname').value = activeCustomer.name || '';
     $('custphone').value = activeCustomer.phone || '';
     $('custaddress').value = activeCustomer.address || $('custaddress').value || '';
+  }
+  const orderButton = $('submitOrderBtn');
+  if (orderButton) {
+    const minimumReached = cartTotal >= 1000;
+    orderButton.disabled = customerMinimumApplies && !minimumReached;
+    orderButton.title = customerMinimumApplies && !minimumReached ? 'Minimum Order ৳1,000 পূর্ণ হলে Order করতে পারবেন' : '';
   }
   $('cartdialog').showModal();
 };
@@ -1006,9 +1032,9 @@ window.changeCartQty = (id, delta) => {
   const next = Number(item.qty || 0) + Number(delta || 0);
   if (next < 1) return;
   if (product && next > Number(product.stock || 0)) return alert('স্টকের চেয়ে বেশি পরিমাণ নেওয়া যাবে না। Available: ' + Number(product.stock || 0));
-  item.qty = next; saveCart(); openCart();
+  item.qty = next; saveCart(); if (typeof window.renderProducts === 'function') window.renderProducts(); openCart();
 };
-window.removeCartItem = id => { cart = cart.filter(x => x.id !== id); saveCart(); openCart(); };
+window.removeCartItem = id => { cart = cart.filter(x => x.id !== id); saveCart(); if (typeof window.renderProducts === 'function') window.renderProducts(); openCart(); };
 window.removeCart = id => window.changeCartQty(id, -1);
 
 function buildInvoiceHtml(order) {
@@ -1052,6 +1078,12 @@ window.submitOrder = async () => {
   if (submitBtn?.disabled) return;
   if (!cart.length) return alert('কার্ট খালি');
   const isAdminOrder = admin && document.documentElement.dataset.appMode === 'admin';
+  const currentCartTotal = cart.reduce((sum, item) => sum + Number(item.price || 0) * Number(item.qty || 0), 0);
+  if (!isAdminOrder && currentCartTotal < 1000) {
+    const remaining = (1000 - currentCartTotal).toFixed(2);
+    $('ordermsg').textContent = 'Minimum Order ৳1,000। আরও ৳' + remaining + ' যোগ করুন।';
+    return alert('Minimum Order ৳1,000। আরও ৳' + remaining + ' যোগ করে Order করুন।');
+  }
   if (!isAdminOrder && (!activeCustomer || activeCustomer.status !== 'Approved' || !activeCustomer.customerId)) {
     openRegisterDialog();
     $('customerMsg').textContent = 'Order দিতে হলে Registration সম্পন্ন করে Admin Approval ও Customer ID নিতে হবে।';

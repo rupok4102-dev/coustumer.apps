@@ -36,7 +36,7 @@ input,textarea,select{width:100%;padding:10px 12px;border:1px solid #cbd5e1;bord
 .card{position:relative;min-width:0;overflow:hidden}.photo{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;min-height:170px}.photo img{max-width:100%;max-height:100%;object-fit:contain}.card h3{position:relative;z-index:2;display:block;margin:0;padding:12px 12px 8px;line-height:1.35;min-height:0;overflow-wrap:anywhere}.buy{position:relative;z-index:2}.stock-out-badge{position:absolute;z-index:4;top:8px;right:8px;max-width:calc(100% - 16px);white-space:normal}
 @media(min-width:601px){.grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}.photo{height:175px}.card h3{font-size:1rem}}
 
-.customer-access-gate{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:18px;background:linear-gradient(145deg,#dbeafe,#eff6ff 58%,#bfdbfe);}
+.customer-access-gate{position:fixed;inset:0;z-index:800;display:grid;place-items:center;padding:18px;background:linear-gradient(145deg,#dbeafe,#eff6ff 58%,#bfdbfe);}
 .customer-access-gate.hide{display:none!important}
 .customer-access-card{width:min(440px,100%);padding:28px 22px;border:1px solid #bfdbfe;border-radius:22px;background:#fff;color:#172554;text-align:center;box-shadow:0 22px 70px #0008;display:flex;flex-direction:column;gap:13px}
 .customer-access-card h2{margin:0;font-size:1.55rem}.customer-access-card p{margin:0;color:#475569;line-height:1.65}.customer-access-card button{width:100%}.customer-access-card small{color:#64748b;line-height:1.5}
@@ -193,6 +193,38 @@ dialog{box-shadow:0 24px 80px rgba(2,16,36,.32)!important}
 .card-qty-control strong{min-width:18px;text-align:center;color:#0b2f5e;font-size:1rem}
 .cart-minimum-note{margin-top:8px;padding:10px 12px;border-radius:10px;background:#fff7ed;color:#9a3412;font-weight:700}
 .cart-minimum-note.ok{background:#ecfdf5;color:#047857}
+
+/* MDH premium customer side drawer */
+.nav-drawer{
+ width:310px;max-width:min(88vw,350px);padding:20px 16px 22px;gap:11px;
+ background:radial-gradient(circle at 100% 0%,rgba(59,130,246,.28),transparent 34%),linear-gradient(160deg,#041329 0%,#08264a 48%,#124579 100%)!important;
+ border:1px solid rgba(147,197,253,.22)!important;border-left:0;border-radius:0 22px 22px 0;
+ box-shadow:18px 0 48px rgba(2,16,36,.38)!important;
+ backdrop-filter:blur(18px);
+}
+.nav-drawer>.row{padding:4px 4px 15px;margin-bottom:5px!important;border-bottom:1px solid rgba(191,219,254,.18)}
+.nav-drawer>.row h3{font-size:1.12rem;font-weight:850;letter-spacing:.01em;color:#f8fbff!important}
+.nav-drawer>button{
+ width:100%;min-height:48px;padding:12px 14px!important;display:flex;align-items:center;gap:12px;
+ border-radius:13px!important;text-align:left!important;font-size:.94rem;font-weight:750;
+ border:1px solid rgba(191,219,254,.13)!important;background:rgba(226,239,255,.09)!important;
+ color:#edf6ff!important;box-shadow:0 4px 12px rgba(0,0,0,.10)!important;
+ transition:transform .18s ease,background .18s ease,border-color .18s ease;
+}
+.nav-drawer>button::after{content:'›';margin-left:auto;font-size:1.35rem;color:#9fc8f7;font-weight:500}
+.nav-drawer>button:hover{transform:translateX(3px);background:rgba(96,165,250,.2)!important;border-color:rgba(147,197,253,.42)!important}
+.nav-drawer>button:nth-of-type(1){background:linear-gradient(105deg,#0e7490,#0284c7)!important;border-color:#38bdf8!important}
+.nav-drawer>button:nth-of-type(2){background:linear-gradient(105deg,#1d4ed8,#2563eb)!important;border-color:#60a5fa!important}
+.nav-drawer>button:nth-of-type(3){background:rgba(255,255,255,.1)!important}
+.nav-drawer>button:nth-of-type(4){background:rgba(255,255,255,.1)!important}
+.nav-drawer>button:nth-of-type(5){background:rgba(255,255,255,.1)!important}
+.nav-drawer>button:nth-of-type(6){background:rgba(255,255,255,.1)!important}
+.nav-drawer .btn.red{width:38px!important;min-width:38px;min-height:36px;padding:5px!important;justify-content:center;background:rgba(239,68,68,.2)!important;border-color:rgba(252,165,165,.3)!important}
+.nav-drawer .btn.red::after{display:none}
+.bottom button{min-width:62px;padding:6px 10px!important;border:1px solid transparent;border-radius:13px!important}
+.bottom button:focus-visible,.nav-drawer button:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+@media(max-width:600px){.nav-drawer{width:min(310px,88vw);padding:18px 14px calc(20px + env(safe-area-inset-bottom));}.nav-drawer>button{min-height:47px}}
+
 </style>
 </head>
 <body>
@@ -568,7 +600,7 @@ dialog{box-shadow:0 24px 80px rgba(2,16,36,.32)!important}
   </div>
 </dialog>
 
-<dialog id="invoicedialog" style="width:min(1000px,96vw);max-width:1000px">
+<dialog id="invoicedialog" style="width:min(800px,96vw);max-width:800px">
   <div id="invoiceContent"></div>
   <div class="row" style="margin-top:12px">
     <button class="btn" type="button" onclick="printInvoice()">PDF Invoice / Print</button>
@@ -1000,13 +1032,13 @@ window.openCart = () => {
   `).join('') || '<p class="empty">আপনার Cart খালি। পছন্দের Product যোগ করুন।</p>';
   const cartTotal = cart.reduce((s, x) => s + Number(x.price || 0) * Number(x.qty || 0), 0);
   const customerMinimumApplies = !(admin && document.documentElement.dataset.appMode === 'admin');
-  const amountNeeded = Math.max(0, 1000 - cartTotal);
+  const amountNeeded = Math.max(0, 800 - cartTotal);
   $('total').innerHTML =
     '<div style="background:#eff6ff;padding:13px;border-radius:12px;color:#1e40af;font-weight:800;font-size:1.15rem">সর্বমোট: ৳' + cartTotal.toFixed(2) + '</div>' +
     (customerMinimumApplies
-      ? (cartTotal >= 1000
-        ? '<div class="cart-minimum-note ok">✓ Minimum Order ৳1,000 পূর্ণ হয়েছে। এখন Order করতে পারবেন।</div>'
-        : '<div class="cart-minimum-note">Minimum Order ৳1,000 · আরও ৳' + amountNeeded.toFixed(2) + ' যোগ করুন।</div>')
+      ? (cartTotal >= 800
+        ? '<div class="cart-minimum-note ok">✓ Minimum Order ৳800 পূর্ণ হয়েছে। এখন Order করতে পারবেন।</div>'
+        : '<div class="cart-minimum-note">Minimum Order ৳800 · আরও ৳' + amountNeeded.toFixed(2) + ' যোগ করুন।</div>')
       : '');
   if (admin && document.documentElement.dataset.appMode === 'admin') {
     $('adminOrderCustomerBox')?.classList.remove('hide');
@@ -1019,9 +1051,9 @@ window.openCart = () => {
   }
   const orderButton = $('submitOrderBtn');
   if (orderButton) {
-    const minimumReached = cartTotal >= 1000;
+    const minimumReached = cartTotal >= 800;
     orderButton.disabled = customerMinimumApplies && !minimumReached;
-    orderButton.title = customerMinimumApplies && !minimumReached ? 'Minimum Order ৳1,000 পূর্ণ হলে Order করতে পারবেন' : '';
+    orderButton.title = customerMinimumApplies && !minimumReached ? 'Minimum Order ৳800 পূর্ণ হলে Order করতে পারবেন' : '';
   }
   $('cartdialog').showModal();
 };
@@ -1073,16 +1105,27 @@ window.openOrderInvoice = orderId => {
   $('invoicedialog').showModal();
 };
 
+async function sendOrderToSheetsBackup(order, requestId) {
+  if (!sheetsWebAppUrl) throw new Error('Google Sheets URL সেট করা নেই।');
+  const user = customerAuth.currentUser;
+  if (!user) throw new Error('Customer Login session পাওয়া যায়নি।');
+  const idToken = await user.getIdToken();
+  const payload = { action:'createOrder', requestId, idToken, order:{ customerUid:user.uid, customerId:order.customerId||'', customerName:order.customer, phone:order.phone, address:order.address, invoiceNo:order.invoiceNo, total:order.total, items:order.items } };
+  // Apps Script is called as a fire-and-forget backup to avoid CORS response restrictions.
+  await fetch(sheetsWebAppUrl,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
+  return true;
+}
+
 window.submitOrder = async () => {
   const submitBtn = document.querySelector('#cartdialog button[onclick="submitOrder()"]');
   if (submitBtn?.disabled) return;
   if (!cart.length) return alert('কার্ট খালি');
   const isAdminOrder = admin && document.documentElement.dataset.appMode === 'admin';
   const currentCartTotal = cart.reduce((sum, item) => sum + Number(item.price || 0) * Number(item.qty || 0), 0);
-  if (!isAdminOrder && currentCartTotal < 1000) {
-    const remaining = (1000 - currentCartTotal).toFixed(2);
-    $('ordermsg').textContent = 'Minimum Order ৳1,000। আরও ৳' + remaining + ' যোগ করুন।';
-    return alert('Minimum Order ৳1,000। আরও ৳' + remaining + ' যোগ করে Order করুন।');
+  if (!isAdminOrder && currentCartTotal < 800) {
+    const remaining = (800 - currentCartTotal).toFixed(2);
+    $('ordermsg').textContent = 'Minimum Order ৳800। আরও ৳' + remaining + ' যোগ করুন।';
+    return alert('Minimum Order ৳800। আরও ৳' + remaining + ' যোগ করে Order করুন।');
   }
   if (!isAdminOrder && (!activeCustomer || activeCustomer.status !== 'Approved' || !activeCustomer.customerId)) {
     openRegisterDialog();
@@ -1149,6 +1192,11 @@ window.submitOrder = async () => {
       }
       tx.set(orderRef, order);
     });
+    // Firebase is primary. Also submit the same requestId to Sheets for independent backup.
+    if (!isAdminOrder) {
+      try { await sendOrderToSheetsBackup(order, order.invoiceNo); }
+      catch (sheetErr) { console.warn('Firebase order saved; Sheets backup needs retry:', sheetErr); }
+    }
     for (const cItem of cart) {
       const p = productsData.find(x => x.id === cItem.id);
       if (p) p.stock = Number(p.stock || 0) - Number(cItem.qty || 1);
@@ -1174,10 +1222,23 @@ window.submitOrder = async () => {
     $('cartdialog').close();
     $('invoicedialog').showModal();
   } catch (e) {
-    console.error('Order submit failed:', e);
+    console.error('Firebase order submit failed:', e);
     const detail = (e.code ? e.code + ' — ' : '') + (e.message || 'Unknown error');
-    $('ordermsg').textContent = 'অর্ডার পাঠানো যায়নি: ' + detail + '। Admin Order List-এ আগে দেখে নিন Order তৈরি হয়েছে কি না; একই Order বারবার পাঠাবেন না।';
-    alert('অর্ডার পাঠানো যায়নি: ' + detail + '\nএকই Order আবার দেওয়ার আগে Admin Order List-এ দেখে নিন Order তৈরি হয়েছে কি না।');
+    if (!isAdminOrder) {
+      try {
+        await sendOrderToSheetsBackup(order, order.invoiceNo);
+        cart=[];saveCart();$('cartdialog').close();$('ordermsg').textContent='';
+        alert('Firebase-এ সাময়িক সমস্যা হয়েছে। আপনার Order Google Sheets Backup-এ পাঠানোর request পাঠানো হয়েছে। Admin যাচাই করে Firebase-এ Sync করবেন। Order ID: '+order.invoiceNo);
+        return;
+      } catch (sheetErr) {
+        console.error('Sheets order backup failed:',sheetErr);
+        $('ordermsg').textContent='Firebase ও Google Sheets—দুই জায়গাতেই অর্ডার পাঠানো যায়নি: '+(sheetErr.message||sheetErr);
+        alert('অর্ডার পাঠানো যায়নি। Firebase: '+detail+'\nSheets: '+(sheetErr.message||sheetErr)+'\nএকই Order পুনরায় দেওয়ার আগে Admin-এর সঙ্গে যোগাযোগ করুন।');
+      }
+    } else {
+      $('ordermsg').textContent = 'অর্ডার পাঠানো যায়নি: ' + detail;
+      alert('অর্ডার পাঠানো যায়নি: ' + detail);
+    }
   } finally {
     if(submitBtn){submitBtn.disabled=false;submitBtn.textContent='অর্ডার করুন ও Invoice দেখুন';}
   }
@@ -2085,7 +2146,7 @@ window.adminRegisterCustomer = async () => {
   try {
     await customerPersistenceReady;
     const cred=await createUserWithEmailAndPassword(customerAuth,email,password);
-    const customerId='MDH-C-'+String(Math.floor(100000+Math.random()*900000));
+    const customerId='MDH-C-'+String(Math.floor(80000+Math.random()*900000));
     await setDoc(doc(customerDb,'customers',cred.user.uid),{name,phone,address,email,customerId:'',status:'Pending',createdAt:new Date().toISOString(),createdByAdmin:true});
     await updateDoc(doc(db,'customers',cred.user.uid),{status:'Approved',customerId,approvedAt:new Date().toISOString(),createdByAdmin:true});
     await signOut(customerAuth);
@@ -2110,7 +2171,7 @@ window.renderDashboardCustomers = () => {
 
 window.approveCustomer = async uid => {
   const customer = dashboardCustomers.find(c => c.id === uid);
-  const id = customer?.customerId || ('MDH-C-' + String(Math.floor(100000 + Math.random() * 900000))); 
+  const id = customer?.customerId || ('MDH-C-' + String(Math.floor(80000 + Math.random() * 900000))); 
   await updateDoc(doc(db, 'customers', uid), { status: 'Approved', customerId: id, approvedAt: new Date().toISOString() });
   alert('Customer approved. ID: ' + id);
 };

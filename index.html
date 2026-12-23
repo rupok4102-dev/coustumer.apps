@@ -260,9 +260,9 @@ dialog{box-shadow:0 24px 80px rgba(2,16,36,.32)!important}
     <div style="font-size:2.4rem">💊</div>
     <h2>Meghna Drug House</h2>
     <p id="customerGateMessage">Customer Registration অথবা Login ছাড়া Store-এ প্রবেশ করা যাবে না। Registration-এর পর Admin Approval ও Customer ID প্রয়োজন।</p>
-    <button class="btn blue" type="button" onclick="openCustomerLogin()">Customer Login</button>
-    <button class="btn alt" type="button" onclick="openCustomerRegistration()">নতুন Customer Registration</button>
-    <small>Login করতে শুধু মোবাইল নম্বর ও Password লাগবে।</small>
+    <button class="btn" type="button" onclick="openRegisterDialog()">নতুন Customer Registration</button>
+    <button class="btn alt" type="button" onclick="openRegisterDialog();document.getElementById('customerMsg').textContent='আগের Account থাকলে ফোন নম্বর ও Password দিয়ে Login করুন।'">আগের Customer Login</button>
+    <small>Registration → Admin Approval → Customer ID → Store Access</small>
   </section>
 </div>
 
@@ -553,33 +553,19 @@ dialog{box-shadow:0 24px 80px rgba(2,16,36,.32)!important}
 </section>
 
 <dialog id="registerdialog">
-  <section id="customerLoginPanel">
-    <h2>Customer Login</h2>
-    <p class="muted">আপনার অনুমোদিত Customer Account-এ প্রবেশ করুন।</p>
-    <div style="display:flex;flex-direction:column;gap:10px">
-      <input id="regPhone" inputmode="tel" autocomplete="username" placeholder="মোবাইল নম্বর">
-      <input id="regPassword" type="password" autocomplete="current-password" placeholder="Password">
-    </div>
-    <div class="row" style="justify-content:flex-start;margin-top:12px">
-      <button class="btn blue" type="button" onclick="loginCustomer()">Login</button>
-      <button class="btn alt" type="button" onclick="showCustomerRegistrationForm()">নতুন Registration</button>
-      <button class="btn dark" type="button" onclick="registerdialog.close()">বন্ধ</button>
-    </div>
-  </section>
-  <section id="customerRegistrationPanel" class="hide">
-    <h2>Customer Registration</h2>
-    <div style="display:flex;flex-direction:column;gap:10px">
-      <input id="regName" placeholder="আপনার নাম" autocomplete="name">
-      <input id="regAddress" placeholder="ঠিকানা" autocomplete="street-address">
-      <input id="regRegisterPhone" inputmode="tel" autocomplete="tel" placeholder="মোবাইল নম্বর">
-      <input id="regRegisterPassword" type="password" autocomplete="new-password" placeholder="Password (কমপক্ষে ৬ অক্ষর)">
-    </div>
-    <div class="row" style="justify-content:flex-start;margin-top:12px">
-      <button class="btn" type="button" onclick="registerCustomer()">Register / Request Approval</button>
-      <button class="btn alt" type="button" onclick="showCustomerLoginForm()">আগের Account Login</button>
-      <button class="btn dark" type="button" onclick="registerdialog.close()">বন্ধ</button>
-    </div>
-  </section>
+  <h2>Customer Registration</h2>
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <input id="regName" placeholder="আপনার নাম">
+    <input id="regPhone" inputmode="tel" placeholder="ফোন নম্বর">
+    <input id="regAddress" placeholder="ঠিকানা">
+    <input id="regPassword" type="password" placeholder="Password (কমপক্ষে ৬ অক্ষর)">
+  </div>
+  <div class="row" style="justify-content:flex-start;margin-top:12px">
+    <button class="btn" type="button" onclick="registerCustomer()">Register / Request Approval</button>
+    <button class="btn alt" type="button" onclick="loginCustomer()">Customer Login</button>
+    <button class="btn red" type="button" onclick="logoutCustomer()">Logout</button>
+    <button class="btn dark" type="button" onclick="registerdialog.close()">বন্ধ</button>
+  </div>
   <p id="customerMsg" class="muted" style="color:#172033;margin-top:10px"></p>
   <p id="customerIdentity" style="font-weight:700"></p>
 </dialog>
@@ -667,7 +653,7 @@ let dashboardCustomers = [];
 let purchasesDocs = [];
 let returnDocs = [];
 let stockTransactionsDocs = [];
-let sheetsWebAppUrl = "";
+let sheetsWebAppUrl = "https://script.google.com/macros/s/AKfycbyatfjNC6OrHkeUg4lxuSXlZp_EzXcFLcQLfuCOY98gFV_ZDuhQ0TdgXa3JCtDJRUKR/exec";
 let stockTransactionsUnsub = null;
 let authorizeProfiles = []; let editingAuthorizeIndex = -1;
 let purchaseCart = [];
@@ -763,7 +749,7 @@ window.testSheetsIntegration = async () => {
 
 async function loadSheetsIntegration() {
   try {
-    sheetsWebAppUrl = localStorage.getItem('mdh_sheets_webapp_url') || '';
+    sheetsWebAppUrl = localStorage.getItem('mdh_sheets_webapp_url') || sheetsWebAppUrl || 'https://script.google.com/macros/s/AKfycbyatfjNC6OrHkeUg4lxuSXlZp_EzXcFLcQLfuCOY98gFV_ZDuhQ0TdgXa3JCtDJRUKR/exec';
     const snap = await getDoc(doc(db, 'settings', 'integrations'));
     if (snap.exists() && snap.data().sheetsWebAppUrl) sheetsWebAppUrl = snap.data().sheetsWebAppUrl;
     if (sheetsWebAppUrl) localStorage.setItem('mdh_sheets_webapp_url', sheetsWebAppUrl);
@@ -970,25 +956,7 @@ window.renderProducts = () => {
   `).join('');
 };
 
-window.openRegisterDialog = () => openCustomerLogin();
-window.showCustomerLoginForm = () => {
-  $('customerLoginPanel').classList.remove('hide');
-  $('customerRegistrationPanel').classList.add('hide');
-  $('customerMsg').textContent = '';
-};
-window.showCustomerRegistrationForm = () => {
-  $('customerLoginPanel').classList.add('hide');
-  $('customerRegistrationPanel').classList.remove('hide');
-  $('customerMsg').textContent = '';
-};
-window.openCustomerLogin = () => {
-  showCustomerLoginForm();
-  $('registerdialog').showModal();
-};
-window.openCustomerRegistration = () => {
-  showCustomerRegistrationForm();
-  $('registerdialog').showModal();
-};
+window.openRegisterDialog = () => $('registerdialog').showModal();
 window.showAdmin = () => {
   $('storeView').classList.add('hide');
   $('admin').classList.remove('hide');
@@ -1491,7 +1459,7 @@ window.updateCustomerProfile = async () => {
 };
 
 window.registerCustomer = async () => {
-  const name = $('regName').value.trim(), phone = $('regRegisterPhone').value.trim(), address = $('regAddress').value.trim(), password = $('regRegisterPassword').value;
+  const name = $('regName').value.trim(), phone = $('regPhone').value.trim(), address = $('regAddress').value.trim(), password = $('regPassword').value;
   const email = phoneEmail(phone);
   if (!name || !email || !address || password.length < 6) {
     $('customerMsg').textContent = 'নাম, সঠিক ফোন নম্বর, ঠিকানা এবং কমপক্ষে ৬ অক্ষরের Password দিন।';
@@ -1516,7 +1484,7 @@ window.registerCustomer = async () => {
         if (!profileSnap.exists()) {
           await setDoc(profileRef, { name, phone, address, email, customerId: '', status: 'Pending', createdAt: new Date().toISOString() });
           $('customerMsg').textContent = 'আগের অসম্পূর্ণ Registration ঠিক করে Approval Request পাঠানো হয়েছে।';
-        } else $('customerMsg').textContent = 'এই ফোন নম্বরে Account আগে থেকেই আছে। Customer Login করুন।'; showCustomerLoginForm(); $('regPhone').value = phone;
+        } else $('customerMsg').textContent = 'এই ফোন নম্বরে Account আগে থেকেই আছে। Customer Login করুন।';
         await signOut(customerAuth);
       } catch (recoverError) {
         $('customerMsg').textContent = 'আগের Account পাওয়া গেছে, কিন্তু Profile ঠিক করা যায়নি: ' + recoverError.message;

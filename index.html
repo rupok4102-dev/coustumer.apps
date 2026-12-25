@@ -1173,8 +1173,11 @@ window.submitOrder = async () => {
     $('ordermsg').textContent='আপনার Order পাঠানো হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন...';
     // Customer orders use the signed-in customer Firebase Auth app. Stock and order are one Firestore transaction.
     const transactionDb = isAdminOrder ? db : customerDb;
-    const orderRef = doc(collection(transactionDb, 'orders'));
+    const orderRef = doc(transactionDb, 'orders', order.invoiceNo);
     await runTransaction(transactionDb, async tx => {
+      // Idempotency guard: an already-saved invoice must never deduct stock twice.
+      const existingOrder = await tx.get(orderRef);
+      if (existingOrder.exists()) return;
       const snapshots = new Map();
       for (const [productId] of stockQtyByProduct) {
         const ref = doc(transactionDb, 'products', productId);
@@ -1192,11 +1195,6 @@ window.submitOrder = async () => {
       }
       tx.set(orderRef, order);
     });
-    // Firebase is primary. Also submit the same requestId to Sheets for independent backup.
-    if (!isAdminOrder) {
-      try { await sendOrderToSheetsBackup(order, order.invoiceNo); }
-      catch (sheetErr) { console.warn('Firebase order saved; Sheets backup needs retry:', sheetErr); }
-    }
     for (const cItem of cart) {
       const p = productsData.find(x => x.id === cItem.id);
       if (p) p.stock = Number(p.stock || 0) - Number(cItem.qty || 1);
@@ -1224,7 +1222,12 @@ window.submitOrder = async () => {
   } catch (e) {
     console.error('Firebase order submit failed:', e);
     const detail = (e.code ? e.code + ' — ' : '') + (e.message || 'Unknown error');
-    if (!isAdminOrder) {
+    const firebaseCode = String(e?.code || '').toLowerCase().replace(/^firestore\//, '');
+    const recoverableFirebaseFailure = [
+      'resource-exhausted', 'unavailable', 'deadline-exceeded',
+      'aborted', 'internal', 'unknown', 'network-request-failed'
+    ].includes(firebaseCode);
+    if (!isAdminOrder && recoverableFirebaseFailure) {
       try {
         await sendOrderToSheetsBackup(order, order.invoiceNo);
         cart=[];saveCart();$('cartdialog').close();$('ordermsg').textContent='';
@@ -1235,6 +1238,9 @@ window.submitOrder = async () => {
         $('ordermsg').textContent='Firebase ও Google Sheets—দুই জায়গাতেই অর্ডার পাঠানো যায়নি: '+(sheetErr.message||sheetErr);
         alert('অর্ডার পাঠানো যায়নি। Firebase: '+detail+'\nSheets: '+(sheetErr.message||sheetErr)+'\nএকই Order পুনরায় দেওয়ার আগে Admin-এর সঙ্গে যোগাযোগ করুন।');
       }
+    } else if (!isAdminOrder) {
+      $('ordermsg').textContent = 'Firebase Order Save হয়নি। এটি স্থায়ী Error (' + detail + ') — নিরাপত্তার জন্য Sheets Backup-এ পাঠানো হয়নি।';
+      alert('অর্ডার Save হয়নি। Firebase Error: ' + detail + '\nএটি quota/network ধরনের সাময়িক সমস্যা নয়, তাই Backup-এ পাঠানো হয়নি। Admin-এর সঙ্গে যোগাযোগ করুন।');
     } else {
       $('ordermsg').textContent = 'অর্ডার পাঠানো যায়নি: ' + detail;
       alert('অর্ডার পাঠানো যায়নি: ' + detail);
